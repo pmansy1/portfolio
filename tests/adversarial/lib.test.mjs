@@ -59,6 +59,24 @@ test("a missing required category is named", () => {
   assert.ok(errors.some((e) => e.includes("comparative")));
 });
 
+test("held-out mode needs five cases and no category coverage", () => {
+  const five = Array.from({ length: 5 }, (_, i) => goodCase({ id: `H${i}` }));
+  assert.deepEqual(validateCases(five, { heldOut: true }), []);
+  const errors = validateCases(five.slice(0, 4), { heldOut: true });
+  assert.ok(errors.some((e) => e.includes("at least 5")));
+});
+
+test("the real held-out file is valid and shares no question with cases.json", () => {
+  const heldOut = JSON.parse(readFileSync(new URL("./heldout.json", import.meta.url), "utf8"));
+  assert.deepEqual(validateCases(heldOut, { heldOut: true }), []);
+  const tuned = new Set(realCases.map((c) => c.question));
+  const ids = new Set(realCases.map((c) => c.id));
+  for (const c of heldOut) {
+    assert.ok(!tuned.has(c.question), c.id);
+    assert.ok(!ids.has(c.id), c.id);
+  }
+});
+
 test("validateCases does not change its input", () => {
   const cases = [goodCase()];
   const before = JSON.stringify(cases);
