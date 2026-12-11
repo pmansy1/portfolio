@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import ScreenShell from "../components/ScreenShell.jsx";
 import { askChat, sendVoice } from "../api.js";
 import { useRecorder } from "../hooks.js";
+import { linkify } from "../linkify.jsx";
 
 export const SUGGESTIONS = [
   "What has Patrick shipped?",
@@ -15,7 +16,7 @@ function Bubble({ role, text }) {
   return (
     <div className={`bubble bubble-${role}`} data-role={role}>
       <span className="sr-only">{role === "user" ? "You: " : role === "error" ? "Error: " : "Chatbot: "}</span>
-      {text}
+      {role === "bot" ? linkify(text) : text}
     </div>
   );
 }

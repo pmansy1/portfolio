@@ -286,7 +286,7 @@ a {
 }
 
 .app-name {
-  font-size: 7.6cqw;
+  font-size: 8.4cqw;
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.1;
@@ -310,21 +310,20 @@ a {
   gap: 1.6cqw;
   color: var(--muted);
   font-size: 3.2cqw;
-  width: 60cqw;
   justify-content: center;
 }
 .search input {
-  width: 100%;
+  width: 30cqw;
   background: none;
   border: 0;
   border-bottom: 1px solid transparent;
   padding: 1cqw 0;
-  text-align: center;
+  text-align: left;
   font-size: 3.4cqw;
   color: var(--ink);
 }
 .search input::placeholder { color: var(--muted); }
-.search input:focus { outline: none; border-bottom-color: var(--line); text-align: left; }
+.search input:focus { outline: none; border-bottom-color: var(--line); width: 56cqw; }
 .search:focus-within { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
 .search input::-webkit-search-cancel-button { display: none; }
 
@@ -513,6 +512,7 @@ a {
   color: var(--bubble-user-ink);
   border-bottom-right-radius: 1.2cqw;
 }
+.bubble-bot a { text-decoration: underline; text-underline-offset: 2px; }
 .bubble-bot {
   align-self: flex-start;
   background: var(--bubble-bot);
