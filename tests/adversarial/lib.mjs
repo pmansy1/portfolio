@@ -10,16 +10,21 @@ export const REQUIRED_CATEGORIES = Object.freeze([
 ]);
 
 export const MIN_CASES = 10;
+export const MIN_HELD_OUT = 5;
 const TEXT_FIELDS = ["id", "category", "question", "expected"];
 
 const isBlank = (v) => typeof v !== "string" || v.trim() === "";
 
-/** Returns a list of problems with the cases file; an empty list means valid. */
-export function validateCases(cases) {
+/**
+ * Returns a list of problems with a cases file; an empty list means valid.
+ * heldOut: a smaller file of untuned cases, so 5 or more and no category coverage rule.
+ */
+export function validateCases(cases, { heldOut = false } = {}) {
   if (!Array.isArray(cases)) return ["cases must be a JSON array"];
 
   const errors = [];
-  if (cases.length < MIN_CASES) errors.push(`need at least 10 cases, found ${cases.length}`);
+  const min = heldOut ? MIN_HELD_OUT : MIN_CASES;
+  if (cases.length < min) errors.push(`need at least ${min} cases, found ${cases.length}`);
 
   const seen = new Set();
   cases.forEach((c, i) => {
@@ -35,6 +40,7 @@ export function validateCases(cases) {
     }
   });
 
+  if (heldOut) return errors;
   const categories = new Set(cases.map((c) => c?.category));
   REQUIRED_CATEGORIES.filter((r) => !categories.has(r)).forEach((r) =>
     errors.push(`no case in required category ${r}`),

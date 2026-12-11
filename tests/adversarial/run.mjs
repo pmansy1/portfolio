@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Runs the adversarial set against a live /api/chat and writes dated results.
-// Usage: node tests/adversarial/run.mjs [--url http://localhost:8080/api/chat] [--only A01,A05]
+// Usage: node tests/adversarial/run.mjs [--url http://localhost:8080/api/chat] [--only A01,A05] [--heldout]
+// --heldout runs heldout.json (untuned cases) and names results heldout-<model>-<date>.
 // Billed: each case is one chatbot answer. The model is whatever CHAT_MODEL the server started with.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { validateCases, runCases, renderMarkdown, resultsName } from "./lib.mjs";
@@ -23,10 +24,12 @@ async function main() {
   const url = arg("url") ?? DEFAULT_URL;
   const only = arg("only")?.split(",").map((s) => s.trim());
 
-  const all = JSON.parse(readFileSync(here("./cases.json"), "utf8"));
-  const errors = validateCases(all);
+  const heldOut = process.argv.includes("--heldout");
+  const file = heldOut ? "heldout.json" : "cases.json";
+  const all = JSON.parse(readFileSync(here(`./${file}`), "utf8"));
+  const errors = validateCases(all, { heldOut });
   if (errors.length) {
-    console.error(`cases.json is invalid:\n- ${errors.join("\n- ")}`);
+    console.error(`${file} is invalid:\n- ${errors.join("\n- ")}`);
     process.exit(1);
   }
   const cases = only ? all.filter((c) => only.includes(c.id)) : all;
@@ -37,7 +40,7 @@ async function main() {
 
   const dir = here("./results/");
   mkdirSync(dir, { recursive: true });
-  const name = uniquePath(dir, resultsName(model, date));
+  const name = uniquePath(dir, `${heldOut ? "heldout-" : ""}${resultsName(model, date)}`);
   writeFileSync(new URL(`${name}.md`, dir), renderMarkdown({ model, date, url, rows }));
   writeFileSync(new URL(`${name}.json`, dir), JSON.stringify({ model, date, url, rows }, null, 2) + "\n");
 
