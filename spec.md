@@ -141,11 +141,22 @@ Visitor ──► Vercel (React app, static)
 - **Dependencies:** Spring Boot starter-web, starter-validation, starter-test (JUnit 5, MockMvc). OpenRouter.
 
 ### 5. Web app (`web/`, React + JavaScript)
-- **What it does:** A one-page site with a short intro, projects and the "not yet" list rendered from `GET /api/profile`, and a chat box that posts to `/api/chat`.
+*Rewritten Dec 11 for [`intent/site.md`](./intent/site.md): a minimalist phone home screen.*
+- **What it does:** One page. On wide screens, a generic phone frame with my name and headline beside it; under 600 px wide, the phone screen fills the viewport with no frame. The home screen lists app names with gray subtitles. Each opens a screen:
+  - `messages`: chat bubbles, suggested first questions, a typed box, and a mic button. Posts to `/api/chat`; the mic posts audio to `/api/voice`.
+  - `projects` (was `photos`; `#photos` still opens it): projects from `/api/profile`, each with stack, `my_role`, evidence, and the four-question annotation.
+  - `notes`: `learning` and `not_yet` from `/api/profile`, labeled exactly that way.
+  - `contacts`: headline, school, graduation, what I'm looking for, `experience` (role, org, dates, what I did), shipped skills, and every `person.contact` link.
+  - `settings`: the theme toggle (system / light / dark) and a short "how this chatbot works" note (answers only from the profile, refuses to fabricate, link to the adversarial results in the repo).
+  - The search line sends its text to `messages`. The ≡ drawer holds `github`, `voice memos` (the mic screen alone), and `resume` (shown only if `web/public/resume.pdf` exists at build time).
+- **Navigation:** the open screen is the URL hash (`#messages`), so the browser's back button returns home and a screen can be linked. No router library.
 - **Language:** JavaScript with React, built with Vite. **Why:** I've shipped React in `Cloud-Native-Dev-Project` and `ehr-reconciliation`, and Vercel deploys a Vite build with no extra configuration. Alternatives: plain HTML/JS (no build step, but managing chat state by hand gets messy), TypeScript (used in `ehr-reconciliation`, but plain JS keeps this small app simpler), and Next.js (server features I don't need, since the backend is Java).
+- **Styling:** plain CSS with custom properties for the two themes. No CSS framework: the design is a few screens, and a framework's defaults would fight the phone look.
 - **Model:** none.
-- **Hosting:** Vercel. `vercel.json` rewrites `/api/(.*)` to the Render service URL.
-- **Accessibility:** a labeled input, a submit button that works with Enter, chat output in an `aria-live="polite"` region, a visible loading/"waking up" state, enough color contrast, and the whole page usable by keyboard.
+- **Hosting:** Vercel. `vercel.json` rewrites `/api/(.*)` to the Render service URL. Locally, Vite proxies `/api/chat` and `/api/profile` to `:8080` (Java) and `/api/voice` to `:8000` (Python voice server). **Open:** the deployed voice route needs the Python service hosted too (a second Render service), or voice memos shows "voice isn't available on the live site yet". Decide with the hosting step.
+- **Accessibility:** every app is a real `<button>` or `<a>`, keyboard reachable in order, with visible focus. The chat log is an `aria-live="polite"` region. The input is labeled and Enter sends. There's a visible "thinking…" and, after 5 s, "waking up the chatbot…" state. Contrast is WCAG AA in both themes. The frame and status bar are `aria-hidden`. Motion is off under `prefers-reduced-motion`.
+- **Failure handling:** `/api/profile` failing shows "Couldn't load Patrick's profile. Try again." with a retry button in the screens that need it; `/api/chat` errors show the server's friendly `error` as a bubble marked as an error, never a blank bubble.
+- **Dependencies:** `react`, `react-dom` (UI); `vite`, `@vitejs/plugin-react` (dev server and build); `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom` (component tests without a browser or a key).
 
 ### 6. Adversarial test set (`tests/adversarial/cases.json`, `tests/adversarial/run.mjs`, `tests/adversarial/results/`)
 - **What it does:** At least 10 questions (target 15) the chatbot must handle. A Node script sends each one to a local or deployed endpoint and writes a dated results file. I grade each answer pass/fail myself. The script also flags automatic failures with `must_not_contain` strings.
