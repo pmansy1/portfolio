@@ -25,6 +25,7 @@ ruff check .
 # Adversarial set (Node, from the repo root)
 node --test tests/adversarial/                     # no-key tests
 node tests/adversarial/run.mjs --url http://localhost:8080/api/chat   # billed; server must be running
+node tests/adversarial/run.mjs --heldout          # billed; untuned cases in heldout.json
 ```
 
 ## Working rules
@@ -61,3 +62,5 @@ node tests/adversarial/run.mjs --url http://localhost:8080/api/chat   # billed; 
 - Adversarial set: cases live in tests/adversarial/cases.json. Results files are
   never edited after a run except the pass/fail and note columns, which Patrick
   fills in. A re-run after a fix is a new file. Auto flags are hints, not grades.
+  Held-out cases (heldout.json) are never used to tune the prompt or renderer;
+  once the prompt changes because of them, write new held-out cases.

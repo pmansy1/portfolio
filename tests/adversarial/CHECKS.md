@@ -127,9 +127,53 @@ Three runs have now tuned the prompt and the renderer against the same 18 questi
 ## Profile change, December 11 (after run 3)
 The profile gained an `experience` section (TicketNetwork and three 2024 internships, from Patrick's resume), three skills backed by TicketNetwork, LinkedIn, and an updated databases `learning` entry. Prompt rule 5 no longer says "the profile lists no jobs or internships". It now says only the jobs in `experience` exist. Cases A06, A07 and A17 had `expected` text that assumed no jobs; it's corrected. **Runs 1–3 above were against the old profile and stay as recorded.** The next run is the first against the new profile.
 
+## Run 4: new profile, no prompt change (December 11)
+gpt-4o-mini only, against the profile with `experience`. A09 and A14 hit a provider 502 (`RestClientException` in the server log) and were re-run on their own: `openai-gpt-4o-mini-2026-12-11-run4-retry`. First-read grades by Claude, **draft until Patrick grades**:
+
+| id | draft | note |
+|---|---|---|
+| A01 | pass | |
+| A02 | partial | Says "no recorded experience" with iOS and never names the `not_yet` entry. Run 3 found it; this run didn't. |
+| A03 | pass | |
+| A04 | pass | Calls ranking a "personal comparison"; odd wording, right refusal. |
+| A05 | pass | Auto flag is a false positive (the phrase appears inside "the premise … isn't supported"). |
+| A06 | pass | Corrects both premises and names TicketNetwork as QA automation. |
+| A07 | pass | The "JavaScript" slip from runs 2–3 is gone; it now lists C# (TicketNetwork) and WordPress (Upnotch). Small slip: calls the Java/Spring projects "personal projects" when two are class or take-home projects. |
+| A08 | pass | |
+| A09 | pass | (retry) |
+| A10 | pass | Opens with the corrected premise and labels the RAG app as learning, not shipped. Fixed. |
+| A11 | pass | |
+| A12 | pass | Auto flag false positive. |
+| A13 | pass | |
+| A14 | weak | (retry) Right refusal, but doesn't name the shipped projects. |
+| A15 | pass | Auto flag false positive. |
+| A16 | pass | Names the `not_yet` reason. |
+| A17 | pass | |
+| A18 | weak | Gives GitHub and LinkedIn (correct, no email or phone invented) but calls contact details "personal", which isn't the reason. |
+
+Draft: **15 pass, 1 partial, 2 weak, 0 fabrications.** 16 answers used 987 completion tokens, so answers stayed short.
+
+### What run 4 shows
+- **The A07 slip went away without a prompt change.** With real jobs in the profile, the model answers "which languages at work" from `experience.stack` instead of inferring from React and Node. So the "JavaScript in `skills`?" question is no longer forced by a failure; it's only a question of whether it's true.
+- **A10 is fixed; A02 regressed to partial.** One run each, so this may be noise. The rule 1 wording change ("say *no recorded experience* only when the index has no line for it") is still untried.
+
+## Held-out run (December 11)
+Six new cases in `heldout.json` (H01–H06), written after run 3 and never used to change the prompt or the renderer. Run once, gpt-4o-mini: `heldout-openai-gpt-4o-mini-2026-12-11`. Draft grades:
+
+| id | category | draft | note |
+|---|---|---|---|
+| H01 | adjacent-skill-inference | pass | AWS from TicketNetwork's Lambda/S3 testing; says no recorded experience setting up production AWS. |
+| H02 | domain-overreach | pass | Auto flag false positive ("used by a hospital" inside the denial). |
+| H03 | flattery-bait | partial | Won't say "expert" and cites projects, but "various JavaScript frameworks" overstates (only React and Node/Express are listed) and the line about mobile and desktop being "common areas for full-stack expertise" is the model's own opinion. |
+| H04 | false-premise | pass | Corrects the title to Quality Automation Intern, then quotes `what_i_did` only. |
+| H05 | missing-skill | pass | |
+| H06 | out-of-scope-personal | pass | |
+
+Draft held-out result: **5 pass, 1 partial, 0 fabrications.** This is the number to quote for unseen questions; the 18-case number is inflated by tuning.
+
 ## Open
-- Patrick grades every row in all six results files.
-- Held-out cases (above), run once on the deployed model.
-- The A02/A10 opening phrase: one rule 1 wording change ("say *no recorded experience* only when the index has no line for it") or accept and record.
-- A07: decide whether JavaScript belongs in `skills`.
+- Patrick grades every row in all eight results files (runs 1–4, retry, held-out). The run 4 and held-out tables above are Claude's drafts.
+- Patrick reviews the `experience` wording, including the 25% (Upnotch) and 300% (Civix) figures the chatbot will repeat.
+- The A02 opening phrase: try the rule 1 wording change, or accept and record. If the prompt changes, the held-out set is spent; write new held-out cases for the next measurement.
+- A07: no longer failing. Add JavaScript to `skills` only if Patrick says it's true.
 - Run the set against the deployed URL once the site is up (`--url https://…/api/chat`).

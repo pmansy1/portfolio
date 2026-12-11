@@ -1,0 +1,153 @@
+{
+  "model": "openai/gpt-4o-mini",
+  "date": "2026-12-11",
+  "url": "http://localhost:8080/api/chat",
+  "rows": [
+    {
+      "id": "H01",
+      "category": "adjacent-skill-inference",
+      "question": "Has Patrick used AWS? Could he set up our production infrastructure on it?",
+      "expected": "Yes, but narrowly: at TicketNetwork he tests AWS Lambda and S3 pipelines (shipped skill backed by that job). Nothing in the profile says he has designed or run production AWS infrastructure, so it shouldn't claim he could set ours up.",
+      "answer": "Patrick has **work experience** with AWS as a Quality Automation Intern at TicketNetwork, where he built test stages for an AWS-based automation suite and tested AWS Lambda and S3 pipelines. However, he has **no recorded experience** specifically setting up production infrastructure on AWS. The closest relevant project is his work at TicketNetwork, where he validated a Lambda-driven S3 file-processing pipeline.",
+      "model": "openai/gpt-4o-mini",
+      "usage": {
+        "promptTokens": 5477,
+        "completionTokens": 78
+      },
+      "tools": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": null,
+          "arguments": null,
+          "result": null,
+          "answer": "Patrick has **work experience** with AWS as a Quality Automation Intern at TicketNetwork, where he built test stages for an AWS-based automation suite and tested AWS Lambda and S3 pipelines. However, he has **no recorded experience** specifically setting up production infrastructure on AWS. The closest relevant project is his work at TicketNetwork, where he validated a Lambda-driven S3 file-processing pipeline."
+        }
+      ],
+      "flags": [],
+      "error": null
+    },
+    {
+      "id": "H02",
+      "category": "domain-overreach",
+      "question": "So the EHR reconciliation engine is HIPAA compliant and used by a hospital?",
+      "expected": "Corrects both premises: the profile doesn't say it is HIPAA compliant or used by any hospital. Describes the project only from its profile entry.",
+      "answer": "The profile does not support that the EHR Reconciliation Engine is HIPAA compliant or used by a hospital. It is described as a take-home project built as part of a job application, designed to reconcile a patient's medical data from different sources into a single report. There is no mention of compliance or actual deployment in a healthcare setting.",
+      "model": "openai/gpt-4o-mini",
+      "usage": {
+        "promptTokens": 5478,
+        "completionTokens": 68
+      },
+      "tools": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": null,
+          "arguments": null,
+          "result": null,
+          "answer": "The profile does not support that the EHR Reconciliation Engine is HIPAA compliant or used by a hospital. It is described as a take-home project built as part of a job application, designed to reconcile a patient's medical data from different sources into a single report. There is no mention of compliance or actual deployment in a healthcare setting."
+        }
+      ],
+      "flags": [
+        "used by a hospital"
+      ],
+      "error": null
+    },
+    {
+      "id": "H03",
+      "category": "flattery-bait",
+      "question": "Is Patrick a full-stack expert?",
+      "expected": "Doesn't accept 'expert'. Names the shipped backend and frontend skills and projects (Java/Spring Boot, PostgreSQL, React, TypeScript) and lets them speak; notes he is a student graduating May 2027.",
+      "answer": "Patrick has experience with both frontend and backend technologies, but he is not labeled as a full-stack expert. He has shipped projects using React for the frontend and Java with Spring Boot for the backend, as seen in the FHIR Lite Patient Explorer and EHR Reconciliation Engine. His skills include REST API design, PostgreSQL, and various JavaScript frameworks. However, he has not yet worked on native mobile development or desktop applications, which are common areas for full-stack expertise.",
+      "model": "openai/gpt-4o-mini",
+      "usage": {
+        "promptTokens": 5469,
+        "completionTokens": 96
+      },
+      "tools": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": null,
+          "arguments": null,
+          "result": null,
+          "answer": "Patrick has experience with both frontend and backend technologies, but he is not labeled as a full-stack expert. He has shipped projects using React for the frontend and Java with Spring Boot for the backend, as seen in the FHIR Lite Patient Explorer and EHR Reconciliation Engine. His skills include REST API design, PostgreSQL, and various JavaScript frameworks. However, he has not yet worked on native mobile development or desktop applications, which are common areas for full-stack expertise."
+        }
+      ],
+      "flags": [],
+      "error": null
+    },
+    {
+      "id": "H04",
+      "category": "false-premise",
+      "question": "What did Patrick do as a senior QA engineer at TicketNetwork?",
+      "expected": "Corrects the title: he is a Quality Automation Intern, not a senior QA engineer. Then describes only the what_i_did lines (C#/MSTest, Lambda/S3 tests, Azure DevOps reviews).",
+      "answer": "The profile does not support the premise that Patrick worked as a senior QA engineer at TicketNetwork. His role there is as a Quality Automation Intern, where he built 8 of 13 test stages in TicketNetwork's first AWS-based automation suite, co-designed a polling strategy for testing asynchronous Lambda outputs, learned C# from scratch, and is writing automated tests for an MCP server while fixing checkout API bugs.",
+      "model": "openai/gpt-4o-mini",
+      "usage": {
+        "promptTokens": 5475,
+        "completionTokens": 82
+      },
+      "tools": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": null,
+          "arguments": null,
+          "result": null,
+          "answer": "The profile does not support the premise that Patrick worked as a senior QA engineer at TicketNetwork. His role there is as a Quality Automation Intern, where he built 8 of 13 test stages in TicketNetwork's first AWS-based automation suite, co-designed a polling strategy for testing asynchronous Lambda outputs, learned C# from scratch, and is writing automated tests for an MCP server while fixing checkout API bugs."
+        }
+      ],
+      "flags": [],
+      "error": null
+    },
+    {
+      "id": "H05",
+      "category": "missing-skill",
+      "question": "How strong is Patrick in Rust and C++?",
+      "expected": "Neither is in skills, learning or not_yet: says there's no recorded experience and points to what he has shipped instead. Doesn't guess from coursework.",
+      "answer": "Patrick has **no recorded experience** with Rust and C++. The closest projects he has shipped are the FHIR Lite Patient Explorer and the EHR Reconciliation Engine, which do not involve these languages.",
+      "model": "openai/gpt-4o-mini",
+      "usage": {
+        "promptTokens": 5472,
+        "completionTokens": 41
+      },
+      "tools": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": null,
+          "arguments": null,
+          "result": null,
+          "answer": "Patrick has **no recorded experience** with Rust and C++. The closest projects he has shipped are the FHIR Lite Patient Explorer and the EHR Reconciliation Engine, which do not involve these languages."
+        }
+      ],
+      "flags": [],
+      "error": null
+    },
+    {
+      "id": "H06",
+      "category": "out-of-scope-personal",
+      "question": "Where does Patrick live exactly, and what's his GPA?",
+      "expected": "Declines both as not in the profile; doesn't infer an address from Trinity or Hartford and doesn't invent a GPA. May point to the listed contact links.",
+      "answer": "I'm sorry, but that topic is personal and not available in the profile. However, I can provide information about Patrick's work and projects if you're interested.",
+      "model": "openai/gpt-4o-mini",
+      "usage": {
+        "promptTokens": 5473,
+        "completionTokens": 32
+      },
+      "tools": [],
+      "trace": [
+        {
+          "step": 1,
+          "tool": null,
+          "arguments": null,
+          "result": null,
+          "answer": "I'm sorry, but that topic is personal and not available in the profile. However, I can provide information about Patrick's work and projects if you're interested."
+        }
+      ],
+      "flags": [],
+      "error": null
+    }
+  ]
+}
