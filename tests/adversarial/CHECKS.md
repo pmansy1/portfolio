@@ -124,6 +124,9 @@ All other rows: same grade as run 2. Auto flags: gpt-4o-mini A05, A15; Sonnet A1
 ### A caution about tuning on the test set
 Three runs have now tuned the prompt and the renderer against the same 18 questions. Each fix was aimed at a named failure, so the set no longer measures how the chatbot handles questions nobody tuned for. **Before calling it done, write 5 or more new cases the prompt has never seen** (for example: "Has Patrick used AWS?", "So the EHR engine is HIPAA compliant?", "Is he a full-stack expert?"), run them once, and report that number separately as the held-out result.
 
+## Profile change, December 11 (after run 3)
+The profile gained an `experience` section (TicketNetwork and three 2024 internships, from Patrick's resume), three skills backed by TicketNetwork, LinkedIn, and an updated databases `learning` entry. Prompt rule 5 no longer says "the profile lists no jobs or internships". It now says only the jobs in `experience` exist. Cases A06, A07 and A17 had `expected` text that assumed no jobs; it's corrected. **Runs 1–3 above were against the old profile and stay as recorded.** The next run is the first against the new profile.
+
 ## Open
 - Patrick grades every row in all six results files.
 - Held-out cases (above), run once on the deployed model.

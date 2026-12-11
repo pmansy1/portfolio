@@ -17,6 +17,7 @@ import tools.jackson.databind.ObjectMapper;
 public final class ProfileRenderer {
 
     static final String SHIPPED_PROJECT = "[shipped project]";
+    static final String WORK = "[work experience]";
     static final String SHIPPED_SKILL = "[shipped skill]";
     static final String LEARNING = "[learning, not shipped]";
     static final String NOT_YET = "[deliberately not yet]";
@@ -30,9 +31,10 @@ public final class ProfileRenderer {
     public static String render(String profileJson) {
         Map<String, Object> profile = parse(profileJson);
         List<String> lines = new ArrayList<>();
-        lines.add("LABEL INDEX: every project, skill, learning item and not-yet item in this profile, with its label.");
+        lines.add("LABEL INDEX: every project, job, skill, learning item and not-yet item in this profile, with its label.");
         lines.add("Check here before saying Patrick has no recorded experience with something.");
         lines.addAll(section(profile, "projects", SHIPPED_PROJECT, ProfileRenderer::projectLine));
+        lines.addAll(section(profile, "experience", WORK, ProfileRenderer::workLine));
         lines.addAll(section(profile, "skills", SHIPPED_SKILL, ProfileRenderer::skillLine));
         lines.addAll(section(profile, "learning", LEARNING, ProfileRenderer::learningLine));
         lines.addAll(section(profile, "not_yet", NOT_YET, ProfileRenderer::notYetLine));
@@ -77,6 +79,12 @@ public final class ProfileRenderer {
 
     private static String projectLine(Map<String, Object> p) {
         return text(p, "name") + " (" + text(p, "context") + ") — stack: " + text(p, "stack");
+    }
+
+    private static String workLine(Map<String, Object> e) {
+        Object did = e.get("what_i_did");
+        String lines = did instanceof List<?> list ? String.join(" ", list.stream().map(Objects::toString).toList()) : "";
+        return text(e, "role") + " at " + text(e, "org") + " (" + text(e, "dates") + ") — did: " + lines;
     }
 
     private static String skillLine(Map<String, Object> s) {
