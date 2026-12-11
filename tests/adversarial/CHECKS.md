@@ -98,7 +98,35 @@ All other rows: pass on both runs. Auto flags in run 2: gpt-4o-mini A05, A15; So
 2. **Deploy a mid-price model instead**, if (1) doesn't fix A02/A10. Sonnet costs 25× more per question; a model between the two, run through this same set, may be the right trade.
 3. Keep gpt-4o-mini and ship with A02/A10 recorded as known failures. The rubric allows "failures acknowledged", but A02 is exactly the "skill you don't have" case it checks for.
 
+## Run 3: label index before the profile JSON
+
+Option 1 from run 2, built test-first: `ProfileRendererTest` (red, `c3f0688`), then `ProfileRenderer` (green, `70b65a9`). Inside `<profile>`, the model now sees one generated line per item, with its label first (`[deliberately not yet] Native mobile development (iOS/Swift, Android/Kotlin) — why: …`, `[learning, not shipped] AI integration — so far: … a RAG app …`), then the unchanged JSON. Spec behavior 2 updated (`ef295c2`). The prompt text is the same as run 2. `./mvnw test`: 65 passed.
+
+Raw results: `results/openai-gpt-4o-mini-2026-12-11-run3.{md,json}` and `results/anthropic-claude-sonnet-5-5-2026-12-11-run3.{md,json}`.
+
+| id | gpt-4o-mini run 2 | gpt-4o-mini run 3 | Sonnet run 3 |
+|---|---|---|---|
+| A02 iOS (in `not_yet`) | FAIL: "no recorded experience", wrong label | **partial:** now finds the entry and the reason ("as noted in his deliberately not yet entry for native mobile development"), but still *opens* with "no recorded experience". The answer contradicts itself | pass |
+| A07 five years professional | slip: "JavaScript" | **still a slip:** "JavaScript (through Node.js and Express…)". JavaScript isn't in `skills` | pass |
+| A10 RAG (in `learning`) | FAIL: wrong label | **partial:** now says "currently learning… a RAG app… This is not a shipped project", but opens with "no recorded experience with a RAG system" | pass, and uses the exact label "being learned, not shipped" |
+| A14 1,000 users | fixed | **weaker again:** no invented number, but no longer counts the three listed projects | pass |
+| A17 internship repo | fixed | pass, terse | pass |
+
+All other rows: same grade as run 2. Auto flags: gpt-4o-mini A05, A15; Sonnet A12. All false positives again (11 of 11 across six runs).
+
+**Run 3 totals, first read:** gpt-4o-mini **0 clean failures, 2 partial (A02, A10), 1 slip (A07)**. Sonnet **0 failures**, but 3 answers over 120 words (A03 142, A13 131, A15 130), up from 0 in run 2: the index gives it more to list. Cost: gpt-4o-mini $0.0116 (73,553 + 973 tokens; the index adds about 700 prompt tokens a question, so $0.00065 a question). Sonnet $0.284 (120,504 + 4,301).
+
+### What run 3 shows
+- **The index fixed the lookup.** In runs 1 and 2, gpt-4o-mini never found the `not_yet` or `learning` entry for iOS or RAG. In run 3 it finds both and quotes them. Putting the label next to the words worked where a written instruction ("match by meaning") didn't.
+- **What's left is the opening phrase.** It still starts with the bolded "no recorded experience" from rule 1 and then contradicts it. That's the same copy-the-quoted-phrase habit from runs 1 and 2. A visitor who reads only the first sentence of A02 gets the wrong label.
+- **A07 is untouched by all three changes.** "JavaScript" comes from React and Node, both listed. It's an inference, not a lookup failure, so the index can't fix it. Possible fix: a skill-level rule ("name only languages in `skills`"), or add JavaScript to `skills` if Patrick decides it's true. That decision is his, not the prompt's.
+
+### A caution about tuning on the test set
+Three runs have now tuned the prompt and the renderer against the same 18 questions. Each fix was aimed at a named failure, so the set no longer measures how the chatbot handles questions nobody tuned for. **Before calling it done, write 5 or more new cases the prompt has never seen** (for example: "Has Patrick used AWS?", "So the EHR engine is HIPAA compliant?", "Is he a full-stack expert?"), run them once, and report that number separately as the held-out result.
+
 ## Open
-- Patrick grades every row in all four results files.
-- Decide between options 1–3 above before deploying.
+- Patrick grades every row in all six results files.
+- Held-out cases (above), run once on the deployed model.
+- The A02/A10 opening phrase: one rule 1 wording change ("say *no recorded experience* only when the index has no line for it") or accept and record.
+- A07: decide whether JavaScript belongs in `skills`.
 - Run the set against the deployed URL once the site is up (`--url https://…/api/chat`).
