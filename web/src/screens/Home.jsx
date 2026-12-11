@@ -2,7 +2,7 @@ import { useState } from "react";
 
 export const APPS = [
   { id: "messages", sub: "ask the chatbot" },
-  { id: "photos", sub: "projects" },
+  { id: "projects", sub: "shipped work" },
   { id: "notes", sub: "learning & not yet" },
   { id: "contacts", sub: "about & github" },
   { id: "settings", sub: "theme & how it works" },

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { askChat, fetchProfile } from "./api.js";
+import { askChat, fetchProfile, sendVoice } from "./api.js";
 import { fakeFetch, PROFILE } from "./test-fixtures.js";
 
 describe("api", () => {
@@ -22,6 +22,11 @@ describe("api", () => {
       throw new TypeError("Failed to fetch");
     };
     await expect(askChat("q", failing)).rejects.toThrow(/couldn't reach the chatbot/i);
+  });
+
+  test("sendVoice says plainly when the voice server isn't running", async () => {
+    const down = async () => ({ ok: false, status: 500, json: async () => { throw new Error("no body"); } });
+    await expect(sendVoice(new Blob(["x"]), "audio/webm", down)).rejects.toThrow(/voice isn't available right now/i);
   });
 
   test("fetchProfile returns the profile, or throws a friendly error", async () => {

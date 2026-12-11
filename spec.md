@@ -144,9 +144,9 @@ Visitor ──► Vercel (React app, static)
 *Rewritten Dec 11 for [`intent/site.md`](./intent/site.md): a minimalist phone home screen.*
 - **What it does:** One page. On wide screens, a generic phone frame with my name and headline beside it; under 600 px wide, the phone screen fills the viewport with no frame. The home screen lists app names with gray subtitles. Each opens a screen:
   - `messages`: chat bubbles, suggested first questions, a typed box, and a mic button. Posts to `/api/chat`; the mic posts audio to `/api/voice`.
-  - `photos`: projects from `/api/profile`, each with stack, `my_role`, evidence, and the four-question annotation.
+  - `projects` (was `photos`; `#photos` still opens it): projects from `/api/profile`, each with stack, `my_role`, evidence, and the four-question annotation.
   - `notes`: `learning` and `not_yet` from `/api/profile`, labeled exactly that way.
-  - `contacts`: headline, school, graduation, what I'm looking for, and `person.contact` links.
+  - `contacts`: headline, school, graduation, what I'm looking for, `experience` (role, org, dates, what I did), shipped skills, and every `person.contact` link.
   - `settings`: the theme toggle (system / light / dark) and a short "how this chatbot works" note (answers only from the profile, refuses to fabricate, link to the adversarial results in the repo).
   - The search line sends its text to `messages`. The ≡ drawer holds `github`, `voice memos` (the mic screen alone), and `resume` (shown only if `web/public/resume.pdf` exists at build time).
 - **Navigation:** the open screen is the URL hash (`#messages`), so the browser's back button returns home and a screen can be linked. No router library.

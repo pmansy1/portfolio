@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchProfile } from "./api.js";
 
-export const SCREENS = ["messages", "photos", "notes", "contacts", "settings", "voice"];
+export const SCREENS = ["messages", "projects", "notes", "contacts", "settings", "voice"];
+const ALIASES = { photos: "projects" }; // old links keep working
 
 const screenFromHash = () => {
-  const name = window.location.hash.replace(/^#/, "");
+  const raw = window.location.hash.replace(/^#/, "");
+  const name = ALIASES[raw] ?? raw;
   return SCREENS.includes(name) ? name : "home";
 };
 

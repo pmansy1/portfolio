@@ -47,9 +47,9 @@ function Project({ p }) {
   );
 }
 
-export function Photos({ profileState, onBack }) {
+export function Projects({ profileState, onBack }) {
   return (
-    <ScreenShell title="photos" onBack={onBack}>
+    <ScreenShell title="projects" onBack={onBack}>
       <ProfileGate state={profileState}>
         {(profile) => (
           <>
@@ -96,7 +96,7 @@ export function Contacts({ profileState, onBack }) {
   return (
     <ScreenShell title="contacts" onBack={onBack}>
       <ProfileGate state={profileState}>
-        {({ person = {}, skills }) => (
+        {({ person = {}, skills, experience }) => (
           <>
             <article className="contact-card">
               <h3>{person.name}</h3>
@@ -107,6 +107,24 @@ export function Contacts({ profileState, onBack }) {
             </article>
             <h3 className="section">looking for</h3>
             <p>{person.looking_for}</p>
+            {list(experience).length > 0 && (
+              <>
+                <h3 className="section">experience</h3>
+                {list(experience).map((job) => (
+                  <article key={job.id} className="note">
+                    <h4>{job.role}</h4>
+                    <p className="muted">
+                      {job.org} · {job.dates}
+                    </p>
+                    <ul className="bullets">
+                      {list(job.what_i_did).map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </>
+            )}
             <h3 className="section">shipped skills</h3>
             <p className="tags">{list(skills).map((s) => s.name).join(" · ")}</p>
             <h3 className="section">reach him</h3>
@@ -118,6 +136,13 @@ export function Contacts({ profileState, onBack }) {
                   </a>
                 </li>
               ))}
+              {__HAS_RESUME__ && (
+                <li>
+                  <a href="/resume.pdf" target="_blank" rel="noreferrer">
+                    resume (pdf)
+                  </a>
+                </li>
+              )}
             </ul>
           </>
         )}

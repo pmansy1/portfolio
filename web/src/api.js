@@ -50,6 +50,7 @@ export async function sendVoice(blob, type, fetchImpl = fetch) {
   }
   const body = await readJson(res);
   if (res.status === 404) throw new Error("Voice isn't available on this site yet. Try typing instead.");
-  if (!res.ok) throw new Error(body.error ?? "Couldn't process the recording. Try typing instead.");
+  if (!res.ok && !body.error) throw new Error("Voice isn't available right now (the voice server isn't answering). Try typing instead.");
+  if (!res.ok) throw new Error(body.error);
   return body;
 }

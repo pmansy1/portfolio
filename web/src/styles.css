@@ -2,18 +2,18 @@
    settings sets data-theme on <html>. Sizes inside the phone use cqw so the screen scales as one piece. */
 
 :root {
-  --page-bg: #e6e3dc;
+  --page-bg: #cfcabe;
   --page-ink: #161616;
-  --page-muted: #55524c;
+  --page-muted: #4a463f;
   --frame: #18181a;
   --frame-edge: #3a3a3e;
-  --screen-bg: #f2f2f2;
+  --screen-bg: #e6e3dc;
   --ink: #111111;
-  --muted: #5f5f5f;
-  --line: #d9d9d9;
+  --muted: #57534c;
+  --line: #cbc6bb;
   --bubble-user: #111111;
   --bubble-user-ink: #ffffff;
-  --bubble-bot: #e2e2e2;
+  --bubble-bot: #d6d1c6;
   --error: #a3221b;
   --focus: #2f6fdb;
   color-scheme: light;
@@ -468,6 +468,8 @@ a {
 .note p, .contact-card p { margin: 0 0 1cqw; }
 .contact-card { margin-top: 1cqw; }
 .plain { list-style: none; padding: 0; margin: 0; }
+.bullets { margin: 1cqw 0 0; padding-left: 4.4cqw; }
+.bullets li { margin-bottom: 1cqw; }
 
 /* settings */
 .theme-picker { border: 0; margin: 0; padding: 0; display: grid; gap: 2.4cqw; }

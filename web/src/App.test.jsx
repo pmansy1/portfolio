@@ -16,7 +16,7 @@ describe("home screen", () => {
     setup();
     for (const [name, sub] of [
       ["messages", "ask the chatbot"],
-      ["photos", "projects"],
+      ["projects", "shipped work"],
       ["notes", "learning & not yet"],
       ["contacts", "about & github"],
       ["settings", "theme & how it works"],
@@ -68,9 +68,9 @@ describe("apps", () => {
     expect(bubble.closest("[data-role]")).toHaveAttribute("data-role", "error");
   });
 
-  test("photos: projects come from the profile with the four-question annotation", async () => {
+  test("projects: projects come from the profile with the four-question annotation", async () => {
     const { user } = setup();
-    await user.click(screen.getByRole("button", { name: /^photos/ }));
+    await user.click(screen.getByRole("button", { name: /^projects/ }));
     await user.click(await screen.findByText("FHIR Lite Patient Explorer"));
     for (const q of ["What is this?", "Why this choice?", "What breaks?", "What did I learn?"]) {
       expect(screen.getByText(q)).toBeInTheDocument();
@@ -106,9 +106,24 @@ describe("apps", () => {
     expect(window.location.hash).toBe("");
   });
 
+  test("contacts: experience and every contact link come from the profile", async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole("button", { name: /^contacts/ }));
+    expect(await screen.findByRole("heading", { name: /experience/i })).toBeInTheDocument();
+    expect(screen.getByText("Quality Automation Intern")).toBeInTheDocument();
+    expect(screen.getByText(/Built 8 of 13 test stages/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "linkedin" })).toHaveAttribute("href", "https://www.linkedin.com/in/patrick-manswell");
+  });
+
+  test("the old #photos link still opens projects", async () => {
+    window.location.hash = "#photos";
+    setup();
+    expect(await screen.findByRole("heading", { level: 2, name: "projects" })).toBeInTheDocument();
+  });
+
   test("a profile that fails to load shows a retry, not a crash", async () => {
     const { user } = setup({ profile: null });
-    await user.click(screen.getByRole("button", { name: /^photos/ }));
+    await user.click(screen.getByRole("button", { name: /^projects/ }));
     expect(await screen.findByText(/couldn't load patrick's profile/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /try again/i })).toBeInTheDocument();
   });

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import PhoneFrame from "./components/PhoneFrame.jsx";
 import Home from "./screens/Home.jsx";
 import Messages from "./screens/Messages.jsx";
-import { Contacts, Notes, Photos } from "./screens/ProfileScreens.jsx";
+import { Contacts, Notes, Projects } from "./screens/ProfileScreens.jsx";
 import Settings from "./screens/Settings.jsx";
 import Voice from "./screens/Voice.jsx";
 import { useProfile, useScreen, useTheme } from "./hooks.js";
@@ -46,7 +46,7 @@ export default function App({ fetchImpl = fetch }) {
     messages: (
       <Messages fetchImpl={fetchImpl} pendingQuestion={pendingQuestion} onPendingSent={clearPending} onBack={home} />
     ),
-    photos: <Photos profileState={profileState} onBack={home} />,
+    projects: <Projects profileState={profileState} onBack={home} />,
     notes: <Notes profileState={profileState} onBack={home} />,
     contacts: <Contacts profileState={profileState} onBack={home} />,
     settings: <Settings theme={theme} setTheme={setTheme} onBack={home} />,

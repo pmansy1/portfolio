@@ -7,7 +7,7 @@ export const PROFILE = {
     school: "Trinity College",
     graduation: "May 2027",
     looking_for: "Software engineering roles on the East Coast.",
-    contact: { github: "https://github.com/pmansy1" },
+    contact: { github: "https://github.com/pmansy1", linkedin: "https://www.linkedin.com/in/patrick-manswell" },
   },
   projects: [
     {
@@ -24,6 +24,15 @@ export const PROFILE = {
         what_breaks: "No automated tests.",
         what_did_i_learn: "Core backend skills.",
       },
+    },
+  ],
+  experience: [
+    {
+      id: "ticketnetwork",
+      org: "TicketNetwork",
+      role: "Quality Automation Intern",
+      dates: "2026-06 to 2026-08; 2026-10 to present",
+      what_i_did: ["Built 8 of 13 test stages in the first AWS-based automation suite."],
     },
   ],
   skills: [{ name: "Java", evidence: ["fhir"] }],

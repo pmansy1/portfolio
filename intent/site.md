@@ -10,7 +10,7 @@ The deployed face of the portfolio: a page that looks like a minimalist "dumb ph
 ## Look and feel (decided December 11 with the agent's questions)
 - **Home screen:** big lowercase app names, each with a small gray subtitle:
   - `messages` (ask the chatbot)
-  - `photos` (projects, each with its four-question annotation)
+  - `projects` (shipped work, each with its four-question annotation; renamed from `photos` on Dec 11)
   - `notes` (learning and not yet)
   - `contacts` (about and GitHub)
   - `settings` (theme toggle, how the chatbot works)
@@ -36,7 +36,7 @@ The deployed face of the portfolio: a page that looks like a minimalist "dumb ph
 ## Success looks like
 1. On a laptop, a visitor sees my name and the phone, presses Tab to reach `messages`, and gets an answer from `/api/chat`, all without a mouse.
 2. Typing in the search line and pressing Enter shows the question and answer in `messages`.
-3. `photos` shows the three projects and their annotations, and `notes` shows learning and not yet, read from `/api/profile`.
+3. `projects` shows the three projects and their annotations, and `notes` shows learning and not yet, read from `/api/profile`.
 4. On a 375 px phone viewport there's no frame and nothing overflows.
 5. Switching the theme in `settings` changes both the phone and the page.
 
