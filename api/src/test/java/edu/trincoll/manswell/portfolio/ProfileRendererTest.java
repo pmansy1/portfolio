@@ -16,6 +16,8 @@ class ProfileRendererTest {
             {
               "person": {"name": "Pat"},
               "projects": [{"id": "p1", "name": "Proj One", "context": "team", "stack": ["Java", "React"]}],
+              "experience": [{"id": "j1", "org": "Acme", "role": "QA Intern", "dates": "2026-06 to present",
+                              "what_i_did": ["Wrote C# tests.", "Fixed API bugs."]}],
               "skills": [{"name": "Java", "evidence": ["p1"]}],
               "learning": [{"name": "AI integration", "what_i_have_done_so_far": "Course labs, including a RAG app."}],
               "not_yet": [{"name": "Native mobile (iOS/Swift)", "why_not_yet": "Backend and web first."}]
@@ -38,6 +40,8 @@ class ProfileRendererTest {
         assertThat(lineWith(out, "Java — evidence")).startsWith("[shipped skill]").contains("p1");
         assertThat(lineWith(out, "AI integration")).startsWith("[learning, not shipped]").contains("a RAG app");
         assertThat(lineWith(out, "iOS/Swift")).startsWith("[deliberately not yet]").contains("Backend and web first.");
+        assertThat(lineWith(out, "QA Intern")).startsWith("[work experience]")
+                .contains("Acme", "2026-06 to present", "Wrote C# tests.", "Fixed API bugs.");
     }
 
     @Test
@@ -67,6 +71,7 @@ class ProfileRendererTest {
         assertThat(lineWith(out, "iOS/Swift")).startsWith("[deliberately not yet]");
         assertThat(lineWith(out, "a RAG app")).startsWith("[learning, not shipped]");
         assertThat(lineWith(out, "Spring Boot — evidence")).startsWith("[shipped skill]");
+        assertThat(lineWith(out, "Quality Automation Intern")).startsWith("[work experience]").contains("TicketNetwork");
     }
 
     @Test

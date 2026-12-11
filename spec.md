@@ -57,10 +57,21 @@ Visitor ──► Vercel (React app, static)
       }
     }
   ],
+  "experience": [
+    {
+      "id": "kebab-case string, unique across projects and experience",
+      "org": "string",
+      "role": "string, the title as on my resume",
+      "dates": "string, e.g. '2026-06 to 2026-08; 2026-10 to present'",
+      "location": "string (optional)",
+      "stack": ["tools actually used (optional)"],
+      "what_i_did": ["one string per resume bullet: what I personally did"]
+    }
+  ],
   "skills": [
     {
       "name": "string",
-      "evidence": ["project ids from projects[] that back this skill"]
+      "evidence": ["ids from projects[] or experience[] that back this skill"]
     }
   ],
   "learning": [
@@ -81,10 +92,11 @@ Visitor ──► Vercel (React app, static)
 
 **Schema rules (checked by a JUnit test):**
 1. `projects[].status` can only be `"shipped"`. Unfinished work can't be stored as a project.
-2. Every `skills[].evidence` entry must be a real `projects[].id`. A skill with no project behind it belongs in `learning` or `not_yet`, not `skills`.
+2. Every `skills[].evidence` entry must be a real `projects[].id` or `experience[].id`. A skill with nothing behind it belongs in `learning` or `not_yet`, not `skills`.
 3. All four `annotation` fields must be non-empty and written by me, not generated.
 4. A name can't appear in more than one of `skills`, `learning`, and `not_yet`.
 5. Exactly the three pinned projects below. Nothing else goes in `projects`.
+6. *(Added Dec 11.)* Every `experience` entry has a non-empty `org`, `role`, `dates`, and at least one `what_i_did` line. Jobs come from my resume; the chatbot credits me only with what `what_i_did` says. **Why added:** the site links my resume, which lists my TicketNetwork internship and others. Without `experience`, the chatbot would deny jobs a recruiter can see on the resume.
 
 **Projects in the profile (pinned on github.com/pmansy1).** These facts come from each repo's README. The four-question annotations are mine to write by Oct 19.
 

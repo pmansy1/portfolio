@@ -43,8 +43,10 @@ class ProfileSchemaTest {
     }
 
     @Test
-    void rule2_everySkillIsBackedByARealProject() {
-        Set<String> ids = list("projects").stream().map(p -> (String) p.get("id")).collect(Collectors.toSet());
+    void rule2_everySkillIsBackedByARealProjectOrJob() {
+        Set<String> ids = new HashSet<>();
+        list("projects").forEach(p -> ids.add((String) p.get("id")));
+        list("experience").forEach(e -> ids.add((String) e.get("id")));
         assertThat(list("skills")).allSatisfy(s -> {
             @SuppressWarnings("unchecked")
             List<String> evidence = (List<String>) s.get("evidence");
@@ -79,6 +81,26 @@ class ProfileSchemaTest {
     void rule5_exactlyThePinnedProjects() {
         Set<String> ids = list("projects").stream().map(p -> (String) p.get("id")).collect(Collectors.toSet());
         assertThat(ids).isEqualTo(PINNED);
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void rule6_everyJobHasOrgRoleDatesAndWhatIDid() {
+        assertThat(list("experience")).isNotEmpty().allSatisfy(e -> {
+            for (String f : List.of("id", "org", "role", "dates")) {
+                assertThat((String) e.get(f)).as("experience %s.%s", e.get("id"), f).isNotBlank();
+            }
+            assertThat((List<String>) e.get("what_i_did")).as("experience %s.what_i_did", e.get("id"))
+                    .isNotEmpty().allSatisfy(line -> assertThat(line).isNotBlank());
+        });
+    }
+
+    @Test
+    void idsAreUniqueAcrossProjectsAndExperience() {
+        List<String> ids = new ArrayList<>();
+        list("projects").forEach(p -> ids.add((String) p.get("id")));
+        list("experience").forEach(e -> ids.add((String) e.get("id")));
+        assertThat(ids).doesNotHaveDuplicates();
     }
 
     @Test
