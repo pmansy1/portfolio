@@ -21,6 +21,10 @@ python3 transcribe.py --set clips/expected.json   # own clips, class transcriber
 python3 server.py                                 # http://localhost:8000
 python3 -m pytest test_browser.py -v              # with server.py running; three billed calls
 ruff check .
+
+# Adversarial set (Node, from the repo root)
+node --test tests/adversarial/                     # no-key tests
+node tests/adversarial/run.mjs --url http://localhost:8080/api/chat   # billed; server must be running
 ```
 
 ## Working rules
@@ -53,3 +57,7 @@ ruff check .
 - Never edit `expected.json` to make a transcript pass. If the key looks wrong, say so and stop.
 - Never save a non-audio reply (a JSON error body) as an audio file.
 - Never put a model call in a no-key test.
+
+- Adversarial set: cases live in tests/adversarial/cases.json. Results files are
+  never edited after a run except the pass/fail and note columns, which Patrick
+  fills in. A re-run after a fix is a new file. Auto flags are hints, not grades.

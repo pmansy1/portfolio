@@ -7,7 +7,8 @@
     "graduation": "May 2027",
     "looking_for": "Software engineering roles on the East Coast where I can apply my skills in AI, testing, and web services.",
     "contact": {
-      "github": "https://github.com/pmansy1"
+      "github": "https://github.com/pmansy1",
+      "linkedin": "https://www.linkedin.com/in/patrick-manswell"
     }
   },
   "projects": [
@@ -95,6 +96,65 @@
         "what_breaks": "The deployment depended on pieces outside our code. We couldn't log in to Harbor to push our images, the ingress routing between the frontend and the backend services broke until we fixed the routes and the host name, and when a service like auth, challenge, or workout wasn't running, the UI couldn't reach it.",
         "what_did_i_learn": "I worked as part of a team, and this project was my introduction to cloud-native development and CI/CD."
       }
+    }
+  ],
+  "experience": [
+    {
+      "id": "ticketnetwork",
+      "org": "TicketNetwork",
+      "role": "Quality Automation Intern",
+      "dates": "2026-06 to 2026-08; 2026-10 to present",
+      "location": "South Windsor, CT",
+      "stack": [
+        "C#",
+        "MSTest",
+        "AWS Lambda",
+        "AWS S3",
+        "Azure DevOps"
+      ],
+      "what_i_did": [
+        "Built 8 of 13 test stages (Intake and FM-01 to FM-07) in TicketNetwork's first AWS-based automation suite, writing C#/MSTest tests that validate a Lambda-driven S3 file-processing pipeline.",
+        "Co-designed a polling strategy for testing asynchronous Lambda outputs in S3, now the model for future AWS suites.",
+        "Learned C# from scratch and independently owned pipeline steps within three weeks; merged all work through Azure DevOps pull requests and code review against team automation standards.",
+        "Writing automated tests for an MCP server that exposes the product catalog to AI agents, and fixing checkout API bugs."
+      ]
+    },
+    {
+      "id": "career-life-design-center",
+      "org": "Career and Life Design Center, Trinity College",
+      "role": "Intern",
+      "dates": "2024-08 to present",
+      "location": "Hartford, CT",
+      "what_i_did": [
+        "Conducted peer reviews of résumés, LinkedIn profiles, and job applications using structured feedback loops.",
+        "Designed and deployed social media engagement campaigns to boost student interaction with digital tools."
+      ]
+    },
+    {
+      "id": "upnotch",
+      "org": "Upnotch",
+      "role": "Web Development Intern",
+      "dates": "2024-06 to 2024-08",
+      "location": "Remote",
+      "stack": [
+        "WordPress",
+        "Canva"
+      ],
+      "what_i_did": [
+        "Developed structured mentor profiles on WordPress CMS, improving profile search rankings.",
+        "Automated content creation workflows in Canva, increasing engagement by 25%."
+      ]
+    },
+    {
+      "id": "civix-strategy-group",
+      "org": "Civix Strategy Group",
+      "role": "Data Intern",
+      "dates": "2024-06 to 2024-08",
+      "location": "Remote",
+      "what_i_did": [
+        "Conducted data-driven analysis on gubernatorial initiatives and generated strategic reports.",
+        "Implemented digital campaign strategy and managed social media analytics dashboards, driving a 300% engagement increase."
+      ]
     }
   ],
   "skills": [
@@ -188,6 +248,24 @@
       "evidence": [
         "ehr-reconciliation"
       ]
+    },
+    {
+      "name": "C# with MSTest test automation",
+      "evidence": [
+        "ticketnetwork"
+      ]
+    },
+    {
+      "name": "Testing AWS Lambda and S3 pipelines",
+      "evidence": [
+        "ticketnetwork"
+      ]
+    },
+    {
+      "name": "Code review and pull requests in Azure DevOps",
+      "evidence": [
+        "ticketnetwork"
+      ]
     }
   ],
   "learning": [
@@ -199,7 +277,7 @@
     {
       "name": "Database management",
       "started": "2026-09",
-      "what_i_have_done_so_far": "Taking CPSC 372 (Database Fundamentals) this fall."
+      "what_i_have_done_so_far": "CPSC 372 (Database Fundamentals) course project, Courtside (https://github.com/pmansy1/courtside-league-manager): a league manager for an adult rec basketball league. Done so far: an ER diagram and BCNF analysis, a SQLite schema with seed data and SQL queries, a Flask app with full CRUD for seasons, teams, players and games, a MongoDB play-by-play log for each game, four reports with filters, and an index on game status with EXPLAIN plans before and after. Box scores and the user guide are still to come. A course project, not shipped."
     }
   ],
   "not_yet": [

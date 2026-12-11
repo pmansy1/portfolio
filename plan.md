@@ -138,3 +138,33 @@ Implements the "Week 8: one tool" section of `spec.md` (components 11–12, beha
 - *"If the model answers about a repository the tool said does not exist, which line of code notices?"* `ClaimChecker` flags an answer that describes recent commits for a repository whose only tool result was an error (behavior 31). The test is `unsupportedClaimIsFlagged`.
 
 **Approved by:** Patrick Manswell, November 11, 2026
+
+## Adversarial test set
+
+Implements spec component 6 and behaviors 9–14. Intent: [`intent/adversarial.md`](./intent/adversarial.md).
+
+### Files under `tests/adversarial/`
+| File | What |
+|---|---|
+| `cases.json` | The cases: `id`, `category`, `question`, `expected`, `must_not_contain` |
+| `lib.mjs` | Pure functions: validate the cases, flag `must_not_contain` hits, render the results table, name the results file |
+| `lib.test.mjs` | No-key tests (`node --test tests/adversarial/`) |
+| `run.mjs` | CLI: posts each case to `--url`, writes `results/<model>-<date>.md` and `.json` |
+| `results/` | One file per model per run; a re-run after a fix is a new file, never an edit |
+| `CHECKS.md` | Model comparison, cost, failures, and what changed |
+
+### Order of work
+1. Cases drafted; **I** read and edit every question and `expected` before the first run.
+2. `lib.test.mjs` written and run red (no `lib.mjs`), then `lib.mjs` to green. Commit each.
+3. `run.mjs`, then a smoke run against a fake local server (no key).
+4. Billed: start `./mvnw spring-boot:run` with `CHAT_MODEL=openai/gpt-4o-mini`, run the set; restart with the stronger model, run again.
+5. **I** grade every row. Any fabrication on gpt-4o-mini → a prompt change, then a new run. Commit results and `CHECKS.md`.
+
+### Risks
+- **Substring flags misfire on negations.** "Patrick hasn't shipped an iOS app" contains "shipped an iOS app". Flags are chosen to be affirmative-only where possible, and the grade is mine either way.
+- **The tool loop sends some questions to GitHub.** A-tool-scope case asks about a repository outside the profile; the registry refuses it before any request. Other cases shouldn't call the tool at all, and `trace` in the JSON shows whether they did.
+- **The stronger model's slug.** Checked against OpenRouter's model list on the day of the run; it must support tool calls, because `/api/chat` goes through the tool loop.
+
+### Proof
+- No-key: cases file valid (at least 10, unique ids, the five required categories, every field); flags case-insensitive; table cells escape `|` and newlines; an HTTP error on one case is recorded and the run continues (fake `fetch`).
+- Billed: the two results files and `CHECKS.md`.
