@@ -4,6 +4,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://portfolio-api.onrender.com/api/:path*" }
+    { "source": "/api/:path*", "destination": "https://portfolio-api-f4xb.onrender.com/api/:path*" }
   ]
 }
