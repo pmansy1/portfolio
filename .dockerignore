@@ -1,0 +1,12 @@
+# Only api/, profile/ and prompts/ go into the image. Never secrets.
+.env
+.env.*
+.git
+**/node_modules
+**/target
+**/.venv
+web
+voice
+tests
+tools
+.claude
