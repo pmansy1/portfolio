@@ -138,3 +138,26 @@ Implements the "Week 8: one tool" section of `spec.md` (components 11–12, beha
 - *"If the model answers about a repository the tool said does not exist, which line of code notices?"* `ClaimChecker` flags an answer that describes recent commits for a repository whose only tool result was an error (behavior 31). The test is `unsupportedClaimIsFlagged`.
 
 **Approved by:** Patrick Manswell, November 11, 2026
+
+## Deployment (Dec 12)
+
+Implements spec component 4 "Container", component 5 "Hosting" and the Hosting checks. Live URL goes in `DEPLOY.md` and the Moodle submission.
+
+### Files
+- `api/.../RateLimiter.java`, `RateLimitFilter.java`, tests `RateLimiterTest`, `RateLimitFilterTest`.
+- `api/Dockerfile`, `.dockerignore`, `render.yaml` (Render), `web/vercel.json` (Vercel).
+- `DEPLOY.md`: the live URLs, the steps as done, and the hosting-check results.
+
+### Order of work
+1. Rate limit, test first (red c890210, green 5836063).
+2. Dockerfile; build and run it locally: profile loads, chat answers with the key from `.env`, a third empty question with a limit of 2 gets 429, `/api/voice` is 404. Done Dec 12.
+3. Merge PR #1 so `main` has the `experience` profile and the label index. **Render deploys `main`.**
+4. Patrick: new OpenRouter key named for the site, credit limit $5. Render: New > Blueprint from this repo; enter `OPENROUTER_API_KEY` and `ALLOWED_ORIGIN` when asked.
+5. Put the Render URL in `web/vercel.json` if it isn't `portfolio-api.onrender.com`.
+6. Patrick: Vercel > Add project from this repo, root directory `web`. Set `ALLOWED_ORIGIN` on Render to the Vercel URL.
+7. Hosting checks 1–4 and the adversarial set with `--url https://<vercel>/api/chat`; record both.
+
+### Risks
+- **Render's free tier sleeps** after about 15 minutes idle; the first question waits 30–60 s. The app's "waking up…" message covers it. Before the Dec 14 demo, open the site a minute early.
+- **The Render URL may get a suffix** (`portfolio-api-xxxx.onrender.com`) if the name is taken; step 5.
+- **Forged `X-Forwarded-For`** on direct Render calls dodges the per-IP limit; the site-wide cap and the $5 key limit bound it.
