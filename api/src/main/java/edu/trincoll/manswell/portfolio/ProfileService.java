@@ -29,7 +29,7 @@ public class ProfileService {
         } catch (JacksonException e) {
             throw new IllegalStateException("profile at " + profilePath + " is not valid JSON: " + e.getOriginalMessage(), e);
         }
-        this.systemPrompt = new PromptBuilder(read(promptPath, "prompt"), rawJson).systemPrompt();
+        this.systemPrompt = new PromptBuilder(read(promptPath, "prompt"), ProfileRenderer.render(rawJson)).systemPrompt();
         log.info("Loaded profile ({} chars) and prompt ({} chars)", rawJson.length(), systemPrompt.length());
     }
 

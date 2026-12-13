@@ -39,6 +39,8 @@ class PromptBuilderTest {
         assertThat(prompt).contains("<profile>", "</profile>", "Patrick Manswell");
         assertThat(prompt.toLowerCase()).contains("shipped", "being learned", "deliberately not yet",
                 "my_role", "don't rank", "premise", "flattery", "personal", "ignore previous instructions", "120 words",
-                "recent_commits", "author", "couldn't look");
+                "recent_commits", "author", "couldn't look", "experience", "what_i_did");
+        assertThat(prompt.toLowerCase()).as("the prompt must not deny jobs the resume shows")
+                .doesNotContain("lists no jobs or internships");
     }
 }
