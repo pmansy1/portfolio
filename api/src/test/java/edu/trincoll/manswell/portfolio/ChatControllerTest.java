@@ -32,7 +32,8 @@ import org.springframework.test.web.servlet.MockMvc;
 /** Behaviors 3-6 and 8 through MockMvc. The model client is a mock: no network, no key, no cost. */
 @WebMvcTest(ChatController.class)
 @Import({ApiExceptionHandler.class, CorsConfig.class})
-@TestPropertySource(properties = "portfolio.allowed-origin=https://patrick.example")
+@TestPropertySource(properties = {"portfolio.allowed-origin=https://patrick.example",
+        "portfolio.rate.per-ip-per-minute=1000", "portfolio.rate.global-per-minute=1000"})
 class ChatControllerTest {
 
     @Autowired MockMvc mvc;

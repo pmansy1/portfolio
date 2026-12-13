@@ -1,0 +1,23 @@
+# Render Blueprint for the chat API (spec component 4, hosting).
+# Secrets are marked sync: false, so Render asks for them in its dashboard; none are in this file.
+services:
+  - type: web
+    name: portfolio-api
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/profile
+    autoDeploy: true
+    envVars:
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: CHAT_MODEL
+        value: openai/gpt-4o-mini
+      - key: RATE_PER_IP_PER_MINUTE
+        value: "10"
+      - key: RATE_GLOBAL_PER_MINUTE
+        value: "60"

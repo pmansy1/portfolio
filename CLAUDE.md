@@ -12,6 +12,7 @@ See [`intent/portfolio.md`](./intent/portfolio.md) and [`spec.md`](./spec.md).
 # Chat service and tool loop (Java, from api/)
 cd api && ./mvnw test                  # no-key tests; billed eval skipped without a key
 cd api && ./mvnw spring-boot:run       # http://localhost:8080/api/chat
+docker build -f api/Dockerfile -t portfolio-api .   # from the repo root; the image Render runs
 
 # Week 7 spoken interface (Python, from voice/)
 cd voice

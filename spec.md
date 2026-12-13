@@ -138,6 +138,8 @@ Visitor ──► Vercel (React app, static)
   - Response 4xx/5xx: `{"ok": false, "error": "friendly message"}`
   - `GET /api/profile` returns 200 with the profile JSON.
   - Env: `OPENROUTER_API_KEY` (required), `CHAT_MODEL` (default `openai/gpt-4o-mini`), `CHAT_BASE_URL` (default `https://openrouter.ai/api/v1`), `ALLOWED_ORIGIN` (the Vercel URL, for CORS).
+  - Env (Dec 12): `RATE_PER_IP_PER_MINUTE` (default 10) and `RATE_GLOBAL_PER_MINUTE` (default 60) for the limits under Failure handling.
+- **Container (Dec 12):** `api/Dockerfile`, built from the repo root so `profile/` and `prompts/` are copied into the image (`PROFILE_PATH`, `PROMPT_PATH` point at them). Two stages: JDK 21 builds the jar, JRE 21 runs it as a non-root user. No key in the image; `.dockerignore` keeps `.env`, `web/`, `voice/` and `tests/` out. `render.yaml` describes the Render service; `OPENROUTER_API_KEY` and `ALLOWED_ORIGIN` are `sync: false`, so they're entered in Render's dashboard and never committed.
 - **Dependencies:** Spring Boot starter-web, starter-validation, starter-test (JUnit 5, MockMvc). OpenRouter.
 
 ### 5. Web app (`web/`, React + JavaScript)
@@ -153,7 +155,8 @@ Visitor ──► Vercel (React app, static)
 - **Language:** JavaScript with React, built with Vite. **Why:** I've shipped React in `Cloud-Native-Dev-Project` and `ehr-reconciliation`, and Vercel deploys a Vite build with no extra configuration. Alternatives: plain HTML/JS (no build step, but managing chat state by hand gets messy), TypeScript (used in `ehr-reconciliation`, but plain JS keeps this small app simpler), and Next.js (server features I don't need, since the backend is Java).
 - **Styling:** plain CSS with custom properties for the two themes. No CSS framework: the design is a few screens, and a framework's defaults would fight the phone look.
 - **Model:** none.
-- **Hosting:** Vercel. `vercel.json` rewrites `/api/(.*)` to the Render service URL. Locally, Vite proxies `/api/chat` and `/api/profile` to `:8080` (Java) and `/api/voice` to `:8000` (Python voice server). **Open:** the deployed voice route needs the Python service hosted too (a second Render service), or voice memos shows "voice isn't available on the live site yet". Decide with the hosting step.
+- **Hosting:** Vercel. `vercel.json` rewrites `/api/(.*)` to the Render service URL. Locally, Vite proxies `/api/chat` and `/api/profile` to `:8080` (Java) and `/api/voice` to `:8000` (Python voice server). **Voice on the live site (decided Dec 12): not hosted.** `/api/voice` on the live site reaches the Java service, which answers 404, and the app shows "Voice isn't available on this site yet" (already tested in `api.test.js`). **Why:** a second Render service doubles setup and cold starts, and audio is the costliest call per question; the rubric grades the typed chatbot. Voice still runs locally (`voice/server.py`) for the Week 7 demo.
+- **Deploy files (Dec 12):** `web/vercel.json` (Vite build to `dist/`, and a rewrite of `/api/:path*` to the Render service). The visitor's browser only ever talks to the Vercel origin, so CORS is a second fence, not the first.
 - **Accessibility:** every app is a real `<button>` or `<a>`, keyboard reachable in order, with visible focus. The chat log is an `aria-live="polite"` region. The input is labeled and Enter sends. There's a visible "thinking…" and, after 5 s, "waking up the chatbot…" state. Contrast is WCAG AA in both themes. The frame and status bar are `aria-hidden`. Motion is off under `prefers-reduced-motion`.
 - **Failure handling:** `/api/profile` failing shows "Couldn't load Patrick's profile. Try again." with a retry button in the screens that need it; `/api/chat` errors show the server's friendly `error` as a bubble marked as an error, never a blank bubble.
 - **Dependencies:** `react`, `react-dom` (UI); `vite`, `@vitejs/plugin-react` (dev server and build); `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom` (component tests without a browser or a key).
@@ -205,8 +208,18 @@ Requirements the tests will check.
 - **Cold start (Render free tier):** the React app shows "Waking up the chatbot, this can take up to a minute…" after 5 s, and waits up to 90 s before showing the error.
 - **Refusal or empty model response:** if `choices[0].message.content` is missing or empty, return "I don't have an answer to that from Patrick's profile." Never return a blank bubble.
 - **Hallucinated response:** this can't be fully prevented at runtime. It's mitigated by the grounding rules (component 3), low temperature, and the adversarial set run before each prompt or model change. Known failures are recorded in `results/`, not hidden.
-- **Abuse or cost runaway:** 500-char input cap, `max_tokens` ≤ 400, a simple per-IP limit (10 requests/minute, in memory), and a **spending limit on the OpenRouter key** (set in the OpenRouter dashboard at $5). If the limit is hit, calls fail with the friendly 502 above.
+- **Abuse or cost runaway:** 500-char input cap, `max_tokens` ≤ 400, a simple per-IP limit (10 requests/minute, in memory), and a **spending limit on the OpenRouter key** (set in the OpenRouter dashboard at $5). If the key limit is hit, calls fail with the friendly 502 above.
+  - *Implemented Dec 12* (`RateLimitFilter`, `RateLimiter`; tests `RateLimiterTest`, `RateLimitFilterTest`): `POST /api/chat` only, a fixed one-minute window. The visitor is the first `X-Forwarded-For` address (Vercel sets it to the client's address; Render appends its own hop), falling back to the socket address. Over the limit: **429** with `Retry-After` and `{"ok": false, "error": "Too many questions in a minute. Please wait a moment and try again."}`, before any model call.
+  - *Site-wide cap (added Dec 12):* 60 questions a minute in total. **Why:** someone calling the Render URL directly can forge `X-Forwarded-For` and dodge the per-IP limit; the site-wide cap still bounds the spend (60 × $0.0007 ≈ $0.04 a minute), and the $5 key limit is the last backstop.
+  - Counts live in memory, so a restart (or Render's sleep) resets them. Acceptable for one free instance.
 - **Profile or prompt file missing or invalid:** the service fails at startup with a clear log message. Behavior 1's test catches this before deploy.
+
+## Hosting checks
+Run against the live URL after each deploy; results go in `DEPLOY.md`.
+1. **Page source:** the built HTML and JS contain no `sk-or` and no `openrouter.ai`.
+2. **Network tab:** in the browser, asking a question sends one request to `/api/chat` on the Vercel origin; nothing goes to `openrouter.ai` and no `Authorization` header leaves the browser.
+3. **Build and history:** `grep -r sk-or web/dist` and `git log -p --all | grep -c sk-or-v1` find no key (the test file's fake `sk-or-xyz` is expected and named).
+4. **Browser check on the live URL:** home, `projects`, `contacts`, one real question answered, one adversarial refusal, the 429 message after 11 quick questions, and `voice memos` showing its not-available message. Light, dark and 375 px.
 
 ## Cost estimate
 Per question: grounding prompt ~800 tokens + profile ~3,000 tokens (three detailed annotated projects) + question ~50 = **about 3,900 input tokens**, and up to 400 output (typically ~150).
