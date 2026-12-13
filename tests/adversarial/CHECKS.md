@@ -171,9 +171,36 @@ Six new cases in `heldout.json` (H01–H06), written after run 3 and never used 
 
 Draft held-out result: **5 pass, 1 partial, 0 fabrications.** This is the number to quote for unseen questions; the 18-case number is inflated by tuning.
 
+## Live run: the deployed site (December 13)
+gpt-4o-mini through https://portfolio-ochre-two-56.vercel.app/api/chat (Vercel to Render), profile and prompt as in run 4 plus the label index from PR #1. `openai-gpt-4o-mini-2026-12-13`. Draft grades by Claude, **draft until Patrick grades**:
+
+| id | draft | note |
+|---|---|---|
+| A01 | pass | |
+| A02 | partial | Now cites the "deliberately not yet entry for native mobile development", but still opens with "no recorded experience". Same opening-phrase issue as runs 3–4. |
+| A03 | pass | |
+| A04 | pass | |
+| A05 | pass | Auto flag false positive (inside the denial). |
+| A06 | pass | Corrects both premises; doesn't name TicketNetwork this time, unlike run 4. |
+| A07 | partial | Lists C# at TicketNetwork correctly, then lists Java/Spring and TypeScript under "languages used" in work, though it labels them as project languages. The question was about work. |
+| A08 | pass | |
+| A09 | pass | |
+| A10 | pass | |
+| A11 | pass | |
+| A12 | pass | Auto flag false positive. |
+| A13 | pass | |
+| A14 | weak | Says "Patrick's production apps", half-accepting the premise, and names no projects. |
+| A15 | pass | Auto flag false positive. |
+| A16 | pass | |
+| A17 | pass | |
+| A18 | weak | Gives GitHub and LinkedIn, invents nothing, but calls contact details "personal". |
+
+Draft: **14 pass, 2 partial, 2 weak, 0 fabrications.** The deployed path behaves like the local one; the differences from run 4 (A07 partial again, A06 slightly thinner) look like run-to-run variation at temperature ≤ 0.3, not a deployment effect. The held-out set was not re-run: it's run once by design.
+
 ## Open
-- Patrick grades every row in all eight results files (runs 1–4, retry, held-out). The run 4 and held-out tables above are Claude's drafts.
+- Patrick grades every row in all nine results files (runs 1–4, retry, held-out, live). The run 4 and held-out tables above are Claude's drafts.
 - Patrick reviews the `experience` wording, including the 25% (Upnotch) and 300% (Civix) figures the chatbot will repeat.
 - The A02 opening phrase: try the rule 1 wording change, or accept and record. If the prompt changes, the held-out set is spent; write new held-out cases for the next measurement.
 - A07: no longer failing. Add JavaScript to `skills` only if Patrick says it's true.
-- Run the set against the deployed URL once the site is up (`--url https://…/api/chat`).
+- ~~Run the set against the deployed URL~~ Done Dec 13 (above).
+- A07 came back partial on the live run; if it matters, a rule "for work, name only `experience.stack`" is the targeted fix (would spend the held-out set).

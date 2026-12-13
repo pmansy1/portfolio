@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Runs the adversarial set against a live /api/chat and writes dated results.
-// Usage: node tests/adversarial/run.mjs [--url http://localhost:8080/api/chat] [--only A01,A05] [--heldout]
+// Usage: node tests/adversarial/run.mjs [--url http://localhost:8080/api/chat] [--only A01,A05] [--heldout] [--delay 7000]
 // --heldout runs heldout.json (untuned cases) and names results heldout-<model>-<date>.
+// --delay sets the gap between cases in ms (default 500); use 7000 against the live site, which allows 10 a minute.
 // Billed: each case is one chatbot answer. The model is whatever CHAT_MODEL the server started with.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { validateCases, runCases, renderMarkdown, resultsName } from "./lib.mjs";
@@ -35,7 +36,12 @@ async function main() {
   const cases = only ? all.filter((c) => only.includes(c.id)) : all;
 
   console.log(`Running ${cases.length} cases against ${url} ...`);
-  const { model, rows } = await runCases(cases, { url });
+  const delayMs = arg("delay") === undefined ? undefined : Number(arg("delay"));
+  if (delayMs !== undefined && !(Number.isInteger(delayMs) && delayMs >= 0)) {
+    console.error("--delay must be a whole number of milliseconds");
+    process.exit(1);
+  }
+  const { model, rows } = await runCases(cases, delayMs === undefined ? { url } : { url, delayMs });
   const date = new Date().toISOString().slice(0, 10);
 
   const dir = here("./results/");

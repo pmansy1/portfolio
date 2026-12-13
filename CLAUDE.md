@@ -27,6 +27,7 @@ ruff check .
 node --test tests/adversarial/                     # no-key tests
 node tests/adversarial/run.mjs --url http://localhost:8080/api/chat   # billed; server must be running
 node tests/adversarial/run.mjs --heldout          # billed; untuned cases in heldout.json
+node tests/adversarial/run.mjs --url https://portfolio-ochre-two-56.vercel.app/api/chat --delay 7000   # live site; 10/min limit
 ```
 
 ## Working rules
