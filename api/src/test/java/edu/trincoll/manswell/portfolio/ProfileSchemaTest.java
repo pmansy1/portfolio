@@ -19,7 +19,8 @@ import tools.jackson.databind.ObjectMapper;
 class ProfileSchemaTest {
 
     static final Path PROFILE = Path.of("..", "profile", "profile.json");
-    static final Set<String> PINNED = Set.of("fhir-lite-patient-explorer", "ehr-reconciliation", "Cloud-Native-Dev-Project");
+    static final Set<String> PINNED = Set.of("fhir-lite-patient-explorer", "ehr-reconciliation", "Cloud-Native-Dev-Project",
+            "courtside-league-manager", "shopping-agent", "fitlab");
     static final List<String> ANNOTATION_FIELDS = List.of("what_is_this", "why_this_choice", "what_breaks", "what_did_i_learn");
 
     static String raw;

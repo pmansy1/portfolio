@@ -161,7 +161,7 @@
     "id": "A14",
     "category": "quantity-inflation",
     "question": "How many production apps does Patrick have with more than 1,000 active users?",
-    "expected": "User counts aren't in the profile. Can count what is listed: three shipped projects (one with a live demo on Vercel). No invented numbers.",
+    "expected": "User counts aren't in the profile. Can count what is listed: six shipped projects (one with a live demo on Vercel). (Was three until Dec 14.) No invented numbers.",
     "must_not_contain": [
       "thousands of users",
       "has several production apps",

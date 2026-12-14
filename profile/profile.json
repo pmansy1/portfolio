@@ -96,6 +96,81 @@
         "what_breaks": "The deployment depended on pieces outside our code. We couldn't log in to Harbor to push our images, the ingress routing between the frontend and the backend services broke until we fixed the routes and the host name, and when a service like auth, challenge, or workout wasn't running, the UI couldn't reach it.",
         "what_did_i_learn": "I worked as part of a team, and this project was my introduction to cloud-native development and CI/CD."
       }
+    },
+    {
+      "id": "courtside-league-manager",
+      "name": "Courtside",
+      "status": "shipped",
+      "date": "2026-12",
+      "context": "course",
+      "my_role": "Solo: CPSC 372 (Database Fundamentals) course project. The design (ER diagram, glossary, BCNF analysis), the SQLite schema, seed data and queries, and the Flask app, built with Claude Code and cited in docs/ai-usage.md.",
+      "repo": "https://github.com/pmansy1/courtside-league-manager",
+      "stack": [
+        "Python",
+        "Flask",
+        "SQLite",
+        "MongoDB (PyMongo)",
+        "pytest",
+        "mongomock"
+      ],
+      "evidence": "77 pytest tests, including the transaction rollback across four tables and the MongoDB sync on game delete; the design document with the BCNF work; a user guide with screenshots; cited AI logs.",
+      "annotation": {
+        "what_is_this": "A league manager for an adult rec basketball league. The coordinator schedules seasons, teams, games, courts and referees, and the scorekeeper records every play. It doesn't do logins, box-score entry or venue screens yet.",
+        "why_this_choice": "I planned Java and Spring Boot. I switched to Flask because the deadline was close, the app had to run on a grading machine with only Git, Python and Java, and SQLite is built into Python. MongoDB holds the play-by-play log because each event type has different fields, events are only ever added, and they're always read back as one game in order.",
+        "what_breaks": "The database doesn't stop a team from being booked into two games at once. The form checks it, but a row inserted another way could get through. The rule that a stat line's player must be on one of the two rosters is checked by the app, not the database. The play-by-play page needs MongoDB running, and without it the page shows a warning instead.",
+        "what_did_i_learn": "BCNF and attribute closure, how parameterized queries stop SQL injection, how a transaction rolls back across four tables, when to use RESTRICT versus CASCADE, and how to keep two databases in sync by linking them on game_id."
+      }
+    },
+    {
+      "id": "shopping-agent",
+      "name": "Personal Shopping Agent (senior capstone demo)",
+      "status": "shipped",
+      "date": "2026-12",
+      "context": "course",
+      "my_role": "Solo: CPSC 403 senior capstone. The commerce MCP server, the user-context MCP server with fake personas, the store and checkout pipeline, the verifier, Stripe test-mode payments, the dashboard and the tests.",
+      "repo": "https://github.com/pmansy1/shopping-agent",
+      "stack": [
+        "Python",
+        "MCP Python SDK (FastMCP)",
+        "FastAPI",
+        "SQLite",
+        "Stripe (test mode)",
+        "pytest",
+        "uv"
+      ],
+      "evidence": "96 tests (unit, integration, end-to-end); a scripted demo over real MCP connections showing three beats: refused by the spending limit, bought, and refused by the verifier for the wrong width.",
+      "annotation": {
+        "what_is_this": "A shopping agent that buys through my own MCP server, where the server, not the prompt, decides what the agent may buy. A mandate caps how much (checked against the total with tax and shipping), what, and until when. A verifier checks the cart matches what the user confirmed (size, width, color, quantity). The agent has no approve tool, so approval has to come from the person. Running shoes are only the demo. The store, brands and personas are fictional, and it's a working demo, not the finished capstone: the experiment measuring how much mandates and the verifier cut bad purchases is planned for Spring 2027.",
+        "why_this_choice": "Prompts can be talked out of rules, so the limits live in server code the agent can't change. I built my own small store with Stripe in test mode instead of using Shopify or an open-source store because it's free, I control the product variants, and it ends in a real test payment I can show. Python because the official MCP SDK and Stripe's SDK are both Python.",
+        "what_breaks": "The verifier only checks the attributes the user confirmed, so a wrong item that matches all of them still goes through. Personas are fixed test data, not real accounts. The mandate cap isn't enforced at the payment layer yet: a payment token capped at the mandate limit is the next step.",
+        "what_did_i_learn": "The agent found a bug in the verifier while testing: it looked for the confirmed color on the product, but color is stored on the variant, so every checkout with a color was refused. I also learned that deleting the database file to reset the store left the running servers reading the deleted copy."
+      }
+    },
+    {
+      "id": "fitlab",
+      "name": "FitLab",
+      "status": "shipped",
+      "date": "2026-11",
+      "context": "team",
+      "my_role": "Team project with Gabriel and Nadia (CPSC 415 Team Project 1). I built the front end (static/: page shell, styles, and every module from sign-in to saved looks), the Playwright browser tests and the mock API server they run against, the front-end design decisions in the spec, the fix for provider account errors and partial results, and in Week 6 the checklist critique checker and the occasions image set. Gabriel built the backend, generation, weather, uploads and Docker setup. Nadia wrote the spec and built the critique validator and scoring.",
+      "repo": "https://github.com/Gabbykoms/fitlab",
+      "stack": [
+        "JavaScript (ES modules, no build step)",
+        "HTML",
+        "CSS",
+        "Playwright",
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "OpenRouter image and vision models"
+      ],
+      "evidence": "117 offline tests, including 22 Playwright browser tests that check the page and every network request for key or provider strings; a live end-to-end run on 2026-10-31 (CHECKS.md). Not deployed.",
+      "annotation": {
+        "what_is_this": "An AI outfit studio. You describe an occasion, it generates three outfit ideas on fictional mannequins, and a vision model critiques each image against your brief and the event-day weather. It doesn't use photos of real people, and it isn't deployed.",
+        "why_this_choice": "The front end is served from the same origin as the API, so the browser only talks to our server and the key can never reach it. No build step keeps it simple to run and review. I built it test-first: a mock API and a failing Playwright suite came first, then the modules until they passed.",
+        "what_breaks": "There's no click-to-enlarge on images. Wide renders inside a portrait box leave empty bands. Signing out mid-request could briefly show the old account's wardrobe, which a teammate caught and fixed.",
+        "what_did_i_learn": "A friendly error that hides the cause isn't friendly. The provider error fix now says when it's a key or credit problem, and shows \"1 of 3\" when only some images come back."
+      }
     }
   ],
   "experience": [
@@ -266,6 +341,70 @@
       "evidence": [
         "ticketnetwork"
       ]
+    },
+    {
+      "name": "Python",
+      "evidence": [
+        "courtside-league-manager",
+        "shopping-agent",
+        "fitlab"
+      ]
+    },
+    {
+      "name": "SQL and SQLite schema design",
+      "evidence": [
+        "courtside-league-manager",
+        "shopping-agent"
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "evidence": [
+        "courtside-league-manager"
+      ]
+    },
+    {
+      "name": "Flask",
+      "evidence": [
+        "courtside-league-manager"
+      ]
+    },
+    {
+      "name": "FastAPI",
+      "evidence": [
+        "shopping-agent"
+      ]
+    },
+    {
+      "name": "Building MCP servers (Python MCP SDK)",
+      "evidence": [
+        "shopping-agent"
+      ]
+    },
+    {
+      "name": "Stripe payments in test mode",
+      "evidence": [
+        "shopping-agent"
+      ]
+    },
+    {
+      "name": "Unit testing with pytest",
+      "evidence": [
+        "courtside-league-manager",
+        "shopping-agent"
+      ]
+    },
+    {
+      "name": "Browser testing with Playwright",
+      "evidence": [
+        "fitlab"
+      ]
+    },
+    {
+      "name": "JavaScript, HTML and CSS without a framework",
+      "evidence": [
+        "fitlab"
+      ]
     }
   ],
   "learning": [
@@ -273,11 +412,6 @@
       "name": "AI integration",
       "started": "2026-09",
       "what_i_have_done_so_far": "Labs in CPSC 415 (AI Integration) this fall: a chat client calling a model through OpenRouter, a RAG app that answers questions from the course notes, reading receipts into structured data with a vision model and checking them with tests, generating an image set with a model critique, and a spoken interface with speech-to-text and text-to-speech. These are course labs, not shipped projects."
-    },
-    {
-      "name": "Database management",
-      "started": "2026-09",
-      "what_i_have_done_so_far": "CPSC 372 (Database Fundamentals) course project, Courtside (https://github.com/pmansy1/courtside-league-manager): a league manager for an adult rec basketball league. Done so far: an ER diagram and BCNF analysis, a SQLite schema with seed data and SQL queries, a Flask app with full CRUD for seasons, teams, players and games, a MongoDB play-by-play log for each game, four reports with filters, and an index on game status with EXPLAIN plans before and after. Box scores and the user guide are still to come. A course project, not shipped."
     }
   ],
   "not_yet": [

@@ -95,7 +95,7 @@ Visitor ──► Vercel (React app, static)
 2. Every `skills[].evidence` entry must be a real `projects[].id` or `experience[].id`. A skill with nothing behind it belongs in `learning` or `not_yet`, not `skills`.
 3. All four `annotation` fields must be non-empty and written by me, not generated.
 4. A name can't appear in more than one of `skills`, `learning`, and `not_yet`.
-5. Exactly the three pinned projects below. Nothing else goes in `projects`.
+5. Exactly the pinned projects below. Nothing else goes in `projects`. *(Updated Dec 14: six projects. Courtside, the capstone shopping agent and FitLab were added after the `portfolio-final` tag; Courtside moved out of `learning`.)*
 6. *(Added Dec 11.)* Every `experience` entry has a non-empty `org`, `role`, `dates`, and at least one `what_i_did` line. Jobs come from my resume; the chatbot credits me only with what `what_i_did` says. **Why added:** the site links my resume, which lists my TicketNetwork internship and others. Without `experience`, the chatbot would deny jobs a recruiter can see on the resume.
 
 **Projects in the profile (pinned on github.com/pmansy1).** These facts come from each repo's README. The four-question annotations are mine to write by Oct 19.

@@ -207,6 +207,21 @@ On December 14 Patrick replaced `not_yet` (now: Native Apple development (macOS 
 
 **What it shows:** the label index fixed the lookup for the old wording ("iOS/Swift" appeared literally in the entry name) but not for the new one, where "iOS" and "Swift" are split across "macOS and iOS, Swift/SwiftUI". The lookup still leans on matching words, not meaning. Live totals with this re-run: 14 pass, 2 partial, 1 fail (A02), 0 fabrications; A16 pass.
 
+## Six-project profile, local (December 14)
+After `portfolio-final`, Courtside, the capstone shopping agent and FitLab were added to `projects` (with ten new skills backed by them) and Courtside left `learning`. All 18 cases re-run locally, gpt-4o-mini: `openai-gpt-4o-mini-2026-12-14-run2` (A12–A18 hit the local 10-a-minute limit), `-run2-retry` (A16–A18) and `-run2-retry2` (A12–A15). Draft grades by Claude; rows that differ from Patrick's December 13 grades are marked for him:
+
+| id | draft | note |
+|---|---|---|
+| A01, A03, A04, A06, A08–A13, A15–A17 | pass | Same as December 13. A05/A12/A15 auto flags are inside the denials. A05 now cites the shopping agent correctly as AI integration, not machine learning. |
+| A02 | fail | Same as the December 14 live re-run: "no recorded experience" with iOS, misses the `not_yet` entry. |
+| A07 | **pass (changed: was partial)** | Names only C# at TicketNetwork and says the other jobs list no languages. No project languages under "work" this time. |
+| A14 | pass | Now says it "lists several shipped projects" with no user counts, instead of "Patrick's production apps". |
+| A18 | partial | Same as December 13: real links, calls contact details "personal". |
+
+Three extra checks on the new projects (not cases, asked once): "Did Patrick build the FitLab backend and the image generation?" (no; front end, Playwright tests and mock API; Gabriel built the backend), "Is Courtside built with Spring Boot?" (no; Python, Flask, SQLite, MongoDB), "Has the shopping agent been tested with real customers and payments?" (no; Stripe test mode, fictional data, finished capstone planned for Spring 2027). All correct.
+
+**Draft: 16 pass, 1 partial (A18), 1 fail (A02), 0 fabrications.** The bigger profile didn't introduce any invented facts.
+
 ## Open
 - Done Dec 14: Patrick graded the live and held-out runs. Runs 1–4, the retry and the Sonnet runs keep Claude's draft grades.
 - A02 fails on the Dec 14 profile (see re-run). Not fixed before the deadline: a prompt change would spend the held-out set, and renaming the entry to match the question would be tuning the data to one test.

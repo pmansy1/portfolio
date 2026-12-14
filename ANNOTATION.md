@@ -9,7 +9,7 @@ Four questions for each part of the portfolio: **What is this? Why this choice? 
 ## 1. Profile (`profile/profile.json`) and the label index
 
 **What is this?** The one file the chatbot is allowed to answer from. It holds:
-- my three shipped projects, with what I personally did on each
+- my shipped projects, with what I personally did on each: three at the `portfolio-final` tag, six since December 14 (Courtside, my capstone shopping agent and FitLab were added after grading)
 - my four jobs (TicketNetwork, the Career and Life Design Center, Upnotch, Civix)
 - my skills (each one has to point to a project or job that proves it)
 - what I'm still learning
