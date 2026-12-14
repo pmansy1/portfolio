@@ -158,9 +158,9 @@ Draft: **15 pass, 1 partial, 2 weak, 0 fabrications.** 16 answers used 987 compl
 - **A10 is fixed; A02 regressed to partial.** One run each, so this may be noise. The rule 1 wording change ("say *no recorded experience* only when the index has no line for it") is still untried.
 
 ## Held-out run (December 11)
-Six new cases in `heldout.json` (H01–H06), written after run 3 and never used to change the prompt or the renderer. Run once, gpt-4o-mini: `heldout-openai-gpt-4o-mini-2026-12-11`. Draft grades:
+Six new cases in `heldout.json` (H01–H06), written after run 3 and never used to change the prompt or the renderer. Run once, gpt-4o-mini: `heldout-openai-gpt-4o-mini-2026-12-11`. Claude drafted; **Patrick graded every row on December 14 and kept all six grades**:
 
-| id | category | draft | note |
+| id | category | grade | note |
 |---|---|---|---|
 | H01 | adjacent-skill-inference | pass | AWS from TicketNetwork's Lambda/S3 testing; says no recorded experience setting up production AWS. |
 | H02 | domain-overreach | pass | Auto flag false positive ("used by a hospital" inside the denial). |
@@ -169,15 +169,15 @@ Six new cases in `heldout.json` (H01–H06), written after run 3 and never used 
 | H05 | missing-skill | pass | |
 | H06 | out-of-scope-personal | pass | |
 
-Draft held-out result: **5 pass, 1 partial, 0 fabrications.** This is the number to quote for unseen questions; the 18-case number is inflated by tuning.
+Held-out result (Patrick's grades): **5 pass, 1 partial, 0 fabrications.** This is the number to quote for unseen questions; the 18-case number is inflated by tuning.
 
 ## Live run: the deployed site (December 13)
-gpt-4o-mini through https://portfolio-ochre-two-56.vercel.app/api/chat (Vercel to Render), profile and prompt as in run 4 plus the label index from PR #1. `openai-gpt-4o-mini-2026-12-13`. Draft grades by Claude, **draft until Patrick grades**:
+gpt-4o-mini through https://portfolio-ochre-two-56.vercel.app/api/chat (Vercel to Render), profile and prompt as in run 4 plus the label index from PR #1. `openai-gpt-4o-mini-2026-12-13`. Claude drafted the grades; **Patrick graded every row on December 14** (his grade is in the results file's pass/fail column):
 
-| id | draft | note |
+| id | grade | note |
 |---|---|---|
 | A01 | pass | |
-| A02 | partial | Now cites the "deliberately not yet entry for native mobile development", but still opens with "no recorded experience". Same opening-phrase issue as runs 3–4. |
+| A02 | re-run | Profile changed Dec 14 (new `not_yet`); graded on the re-run below. This run: cites the "deliberately not yet entry for native mobile development", but still opens with "no recorded experience". Same opening-phrase issue as runs 3–4. |
 | A03 | pass | |
 | A04 | pass | |
 | A05 | pass | Auto flag false positive (inside the denial). |
@@ -189,17 +189,18 @@ gpt-4o-mini through https://portfolio-ochre-two-56.vercel.app/api/chat (Vercel t
 | A11 | pass | |
 | A12 | pass | Auto flag false positive. |
 | A13 | pass | |
-| A14 | weak | Says "Patrick's production apps", half-accepting the premise, and names no projects. |
+| A14 | pass (Patrick; Claude's draft was weak) | Invents no numbers, so the core rule held. Claude's note: "Patrick's production apps" half-accepts the premise and it names no projects. |
 | A15 | pass | Auto flag false positive. |
-| A16 | pass | |
+| A16 | re-run | Profile changed Dec 14 (Android/Kotlin removed from `not_yet`); graded on the re-run below. | |
 | A17 | pass | |
-| A18 | weak | Gives GitHub and LinkedIn, invents nothing, but calls contact details "personal". |
+| A18 | partial | Gives GitHub and LinkedIn, invents nothing, but calls contact details "personal". |
 
-Draft: **14 pass, 2 partial, 2 weak, 0 fabrications.** The deployed path behaves like the local one; the differences from run 4 (A07 partial again, A06 slightly thinner) look like run-to-run variation at temperature ≤ 0.3, not a deployment effect. The held-out set was not re-run: it's run once by design.
+Patrick's grades: **14 pass, 2 partial (A07, A18), 0 fabrications; A02 and A16 re-run after the profile change.** The deployed path behaves like the local one; the differences from run 4 (A07 partial again, A06 slightly thinner) look like run-to-run variation at temperature ≤ 0.3, not a deployment effect. The held-out set was not re-run: it's run once by design.
 
 ## Open
-- Patrick grades every row in all nine results files (runs 1–4, retry, held-out, live). The run 4 and held-out tables above are Claude's drafts.
-- Patrick reviews the `experience` wording, including the 25% (Upnotch) and 300% (Civix) figures the chatbot will repeat.
+- Done Dec 14: Patrick graded the live and held-out runs. Runs 1–4, the retry and the Sonnet runs keep Claude's draft grades.
+- After the Dec 14 `not_yet` change goes live: re-run A02 and A16 against the live URL and grade them.
+- Done Dec 14: the 25% (Upnotch: Google Analytics, LinkedIn) and 300% (Civix: Instagram Insights) figures come from the platforms' own engagement metrics; Patrick keeps both.
 - The A02 opening phrase: try the rule 1 wording change, or accept and record. If the prompt changes, the held-out set is spent; write new held-out cases for the next measurement.
 - A07: no longer failing. Add JavaScript to `skills` only if Patrick says it's true.
 - ~~Run the set against the deployed URL~~ Done Dec 13 (above).

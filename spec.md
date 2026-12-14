@@ -116,9 +116,11 @@ Visitor ──► Vercel (React app, static)
 
 | Not yet | Why (my words) |
 |---|---|
-| Vector databases / RAG in production | |
-| Native mobile development (iOS/Swift, Android/Kotlin) | |
-| *(more of my own)* | |
+| Native Apple development (macOS and iOS, Swift/SwiftUI) | I use a Mac every day and want to learn Swift and SwiftUI; it's the next thing I plan to learn. |
+| WebSockets | Nothing I've built has needed real-time updates yet. |
+| Being on call | My internships haven't included production support duty. |
+
+*Update, Dec 14:* the list above is what's in `profile.json`. Android/Kotlin and the old desktop entry were dropped; RAG is in `learning`, not here. A02 and A16 in `cases.json` were updated to match.
 
 ### 3. Grounding system prompt (`prompts/system.md`)
 - **What it does:** Turns the model into a narrow assistant that answers "should we work together?" using only the profile, which is inserted into the prompt between delimiters. The Java service reads the file and substitutes the profile JSON at startup.

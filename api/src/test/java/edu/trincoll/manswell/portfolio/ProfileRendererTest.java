@@ -68,7 +68,7 @@ class ProfileRendererTest {
     @Test
     void theRealProfileLabelsTheTwoItemsTheAdversarialSetMissed() throws Exception {
         String out = ProfileRenderer.render(Files.readString(Path.of("..", "profile", "profile.json")));
-        assertThat(lineWith(out, "iOS/Swift")).startsWith("[deliberately not yet]");
+        assertThat(lineWith(out, "Swift/SwiftUI")).startsWith("[deliberately not yet]");
         assertThat(lineWith(out, "a RAG app")).startsWith("[learning, not shipped]");
         assertThat(lineWith(out, "Spring Boot — evidence")).startsWith("[shipped skill]");
         assertThat(lineWith(out, "Quality Automation Intern")).startsWith("[work experience]").contains("TicketNetwork");
@@ -77,7 +77,7 @@ class ProfileRendererTest {
     @Test
     void theServicePromptCarriesTheIndexAndTheJson() {
         ProfileService service = new ProfileService("../profile/profile.json", "../prompts/system.md");
-        assertThat(service.systemPrompt()).contains("[deliberately not yet] Native mobile development");
+        assertThat(service.systemPrompt()).contains("[deliberately not yet] Native Apple development");
         assertThat(service.systemPrompt()).contains(service.rawJson().strip());
     }
 }

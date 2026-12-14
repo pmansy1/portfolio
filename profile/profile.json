@@ -282,12 +282,16 @@
   ],
   "not_yet": [
     {
-      "name": "Native mobile development (iOS/Swift, Android/Kotlin)",
-      "why_not_yet": "My coursework and projects have been backend and web, and I'd rather go deep on those first."
+      "name": "Native Apple development (macOS and iOS, Swift/SwiftUI)",
+      "why_not_yet": "I use a Mac every day and want to learn Swift and SwiftUI; it's the next thing I plan to learn."
     },
     {
-      "name": "Desktop applications (macOS/Windows)",
-      "why_not_yet": "My coursework and projects have been backend and web, and I'd rather go deep on those first."
+      "name": "WebSockets",
+      "why_not_yet": "Nothing I've built has needed real-time updates yet."
+    },
+    {
+      "name": "Being on call",
+      "why_not_yet": "My internships haven't included production support duty."
     }
   ]
 }

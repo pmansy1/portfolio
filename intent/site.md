@@ -40,4 +40,6 @@ The deployed face of the portfolio: a page that looks like a minimalist "dumb ph
 4. On a 375 px phone viewport there's no frame and nothing overflows.
 5. Switching the theme in `settings` changes both the phone and the page.
 
-**Approved by:** _(Patrick to approve)_
+**Dec 12:** voice is not hosted on the live site; `voice memos` says it isn't available there. It runs locally (`voice/server.py`).
+
+**Approved by:** Patrick Manswell, December 14, 2026

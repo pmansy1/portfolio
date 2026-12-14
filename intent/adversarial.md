@@ -27,4 +27,6 @@ Evidence that the chatbot refuses to fabricate when a visitor tries to make it. 
 2. `results/` holds one dated file per model, every case graded, failures named.
 3. `CHECKS.md` (in `tests/adversarial/`) compares the two models on fabrication and cost, and says what the prompt change (if any) did.
 
-**Approved by:** _(Patrick to approve)_
+**Dec 14:** I graded the live run and the held-out run myself. The earlier runs keep the drafted grades, summarized in `CHECKS.md`.
+
+**Approved by:** Patrick Manswell, December 14, 2026
