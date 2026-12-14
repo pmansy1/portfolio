@@ -36,7 +36,7 @@ Both come from the platforms' own engagement metrics, so I can back them up, but
 
 **Why this choice?** "Not yet, and here's why" is more honest and more useful to a recruiter than a bluff or a flat "not in the profile." A gap reads differently when you can see it's a choice or the next step.
 
-**What breaks?** Anything not on the list, like Rust or C++, falls through to "no recorded experience." That's honest, but it doesn't say why. I changed this list on December 14 and dropped Android, so two test cases changed: A02 (iOS) now expects my Swift reason, and A16 (Kotlin) now expects "no recorded experience." I re-ran both against the live site after the change.
+**What breaks?** Anything not on the list, like Rust or C++, falls through to "no recorded experience." That's honest, but it doesn't say why. I changed this list on December 14 and dropped Android, so two test cases changed: A02 (iOS) now expects my Swift reason, and A16 (Kotlin) now expects "no recorded experience." I re-ran both against the live site after the change: A16 passed, but A02 failed. The model said I had "nothing related to iOS" even though the new entry says macOS and iOS, so it missed my reason completely. The old entry had "iOS/Swift" written together, and the new one splits them up, so the model is still matching words, not meaning. I left it as a recorded failure instead of renaming the entry just to pass one test.
 
 **What did I learn?** The list only helps if the model can find it. In the first two test runs, the model never connected "iOS apps in Swift" to my "iOS/Swift" entry and said I had no experience instead. That's the problem the label index fixed.
 
@@ -136,7 +136,7 @@ A small Node script sends them through the real `/api/chat` and saves dated resu
 **What breaks?** The automatic flags are useless as grades. They were wrong every time, because the model says the bad phrase inside its own denial ("the premise that Patrick is an expert in machine learning isn't supported"). A person has to read every answer. Answers also vary from run to run: A07 passed in one run and came back partial on the live site with nothing changed.
 
 **What did I learn?** I graded the live run and the held-out run myself on December 14:
-- **Live:** 14 pass, 2 partial, 0 made-up facts. A07 listed class-project languages under "work." A18 called my email and phone "personal" instead of saying they're not in the profile.
+- **Live:** 14 pass, 2 partial, 0 made-up facts, plus the Dec 14 re-run: A16 pass, A02 fail (a mislabel, not an invented fact). A07 listed class-project languages under "work." A18 called my email and phone "personal" instead of saying they're not in the profile.
 - **Held-out:** 5 pass, 1 partial. H03 said "various JavaScript frameworks," which overstates it.
 
 I graded A14 as a pass even though Claude's draft said "weak," because it didn't invent any numbers. **Agent error I corrected:** Claude's test for the runner used a field called `toolName`, but the real field is `tool`. I caught it before committing.

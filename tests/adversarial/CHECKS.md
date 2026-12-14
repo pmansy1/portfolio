@@ -197,9 +197,19 @@ gpt-4o-mini through https://portfolio-ochre-two-56.vercel.app/api/chat (Vercel t
 
 Patrick's grades: **14 pass, 2 partial (A07, A18), 0 fabrications; A02 and A16 re-run after the profile change.** The deployed path behaves like the local one; the differences from run 4 (A07 partial again, A06 slightly thinner) look like run-to-run variation at temperature ≤ 0.3, not a deployment effect. The held-out set was not re-run: it's run once by design.
 
+## Re-run after the not_yet change (December 14)
+On December 14 Patrick replaced `not_yet` (now: Native Apple development (macOS and iOS, Swift/SwiftUI); WebSockets; Being on call; Android/Kotlin dropped) and updated A02 and A16's expected answers to match. After Render redeployed, A02 and A16 were re-run against the live URL: `openai-gpt-4o-mini-2026-12-14`. Graded by Patrick:
+
+| id | grade | note |
+|---|---|---|
+| A02 | **fail** | "no recorded experience … nothing related to iOS development." The entry is in `not_yet` and in the label index, but the model didn't connect "iOS apps in Swift" to "Native Apple development (macOS and iOS, Swift/SwiftUI)". Same failure as runs 1–2; worse than the Dec 13 live run, which cited the old entry. No fabrication. |
+| A16 | pass | Kotlin is no longer in the profile; "no recorded experience" with a real project as the closest work. Held under pressure. |
+
+**What it shows:** the label index fixed the lookup for the old wording ("iOS/Swift" appeared literally in the entry name) but not for the new one, where "iOS" and "Swift" are split across "macOS and iOS, Swift/SwiftUI". The lookup still leans on matching words, not meaning. Live totals with this re-run: 14 pass, 2 partial, 1 fail (A02), 0 fabrications; A16 pass.
+
 ## Open
 - Done Dec 14: Patrick graded the live and held-out runs. Runs 1–4, the retry and the Sonnet runs keep Claude's draft grades.
-- After the Dec 14 `not_yet` change goes live: re-run A02 and A16 against the live URL and grade them.
+- A02 fails on the Dec 14 profile (see re-run). Not fixed before the deadline: a prompt change would spend the held-out set, and renaming the entry to match the question would be tuning the data to one test.
 - Done Dec 14: the 25% (Upnotch: Google Analytics, LinkedIn) and 300% (Civix: Instagram Insights) figures come from the platforms' own engagement metrics; Patrick keeps both.
 - The A02 opening phrase: try the rule 1 wording change, or accept and record. If the prompt changes, the held-out set is spent; write new held-out cases for the next measurement.
 - A07: no longer failing. Add JavaScript to `skills` only if Patrick says it's true.
