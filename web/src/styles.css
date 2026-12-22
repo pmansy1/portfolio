@@ -1,7 +1,13 @@
 /* Minimalist phone home screen. Two themes via custom properties: the OS decides unless
-   settings sets data-theme on <html>. Sizes inside the phone use cqw so the screen scales as one piece. */
+   settings sets data-theme on <html>. Spacing inside the phone uses cqw so the screen scales as one piece.
+   Text uses the --text-* sizes below: they scale too, but never drop under a readable pixel size. */
 
 :root {
+  --text-label: max(14px, 3.5cqw);
+  --text-small: max(15px, 3.9cqw);
+  --text-body: max(17px, 4.4cqw);
+  --text-item: max(19px, 4.9cqw);
+  --text-title: max(21px, 5.6cqw);
   --page-bg: #cfcabe;
   --page-ink: #161616;
   --page-muted: #4a463f;
@@ -132,7 +138,7 @@ a {
 
 .backdrop .hint {
   color: var(--page-muted);
-  font-size: 15px;
+  font-size: 17px;
   max-width: 34ch;
   margin: 0;
 }
@@ -148,7 +154,9 @@ a {
   --ph: min(860px, calc(100svh - 48px));
   position: relative;
   height: var(--ph);
-  aspect-ratio: 390 / 844;
+  aspect-ratio: 440 / 844;
+  min-width: 390px;
+  text-align: left;
   padding: calc(var(--ph) * 0.014);
   border-radius: calc(var(--ph) * 0.075);
   background: var(--frame);
@@ -293,7 +301,7 @@ a {
 }
 
 .app-sub {
-  font-size: 3.4cqw;
+  font-size: var(--text-small);
   color: var(--muted);
   margin-top: 0.4cqw;
 }
@@ -309,17 +317,17 @@ a {
   align-items: center;
   gap: 1.6cqw;
   color: var(--muted);
-  font-size: 3.2cqw;
+  font-size: var(--text-small);
   justify-content: center;
 }
 .search input {
-  width: 30cqw;
+  width: 38cqw;
   background: none;
   border: 0;
   border-bottom: 1px solid transparent;
   padding: 1cqw 0;
   text-align: left;
-  font-size: 3.4cqw;
+  font-size: var(--text-small);
   color: var(--ink);
 }
 .search input::placeholder { color: var(--muted); }
@@ -363,7 +371,7 @@ a {
   background: none;
   border: 0;
   color: var(--muted);
-  font-size: 3.4cqw;
+  font-size: var(--text-small);
   cursor: pointer;
   padding: 1cqw 0;
 }
@@ -386,7 +394,7 @@ a {
   border: 0;
   padding: 1cqw 0;
   color: var(--muted);
-  font-size: 3.6cqw;
+  font-size: var(--text-small);
   cursor: pointer;
 }
 
@@ -403,14 +411,14 @@ a {
   min-height: 0;
   overflow-y: auto;
   padding: 0 7cqw 12cqw;
-  font-size: 3.9cqw;
+  font-size: var(--text-body);
   line-height: 1.45;
 }
 
 .muted { color: var(--muted); }
 
 .section {
-  font-size: 3.2cqw;
+  font-size: var(--text-label);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -420,13 +428,13 @@ a {
 }
 
 .label {
-  font-size: 3cqw;
+  font-size: var(--text-label);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
 
-.tags { color: var(--muted); font-size: 3.4cqw; }
+.tags { color: var(--muted); font-size: var(--text-small); }
 
 .links { display: flex; gap: 5cqw; }
 .links a { font-weight: 500; }
@@ -436,7 +444,7 @@ a {
   background: none;
   border-radius: 99px;
   padding: 1.8cqw 3.6cqw;
-  font-size: 3.4cqw;
+  font-size: var(--text-small);
   cursor: pointer;
   text-align: left;
 }
@@ -455,15 +463,15 @@ a {
   flex-direction: column;
 }
 .card summary::-webkit-details-marker { display: none; }
-.card-title { font-size: 5.4cqw; font-weight: 500; line-height: 1.2; }
-.card-meta { font-size: 3.2cqw; color: var(--muted); margin-top: 0.6cqw; }
+.card-title { font-size: var(--text-title); font-weight: 500; line-height: 1.2; }
+.card-meta { font-size: var(--text-small); color: var(--muted); margin-top: 0.6cqw; }
 .annotation { margin: 3cqw 0; display: grid; gap: 3cqw; }
 .annotation dt { font-weight: 600; }
 .annotation dd { margin: 0.6cqw 0 0; }
-.evidence { font-size: 3.4cqw; }
+.evidence { font-size: var(--text-small); }
 
 /* notes, contacts */
-.note h4, .contact-card h3 { margin: 0 0 1cqw; font-size: 4.6cqw; font-weight: 500; }
+.note h4, .contact-card h3 { margin: 0 0 1cqw; font-size: var(--text-item); font-weight: 500; }
 .note { margin-bottom: 4cqw; }
 .note p, .contact-card p { margin: 0 0 1cqw; }
 .contact-card { margin-top: 1cqw; }
@@ -473,7 +481,7 @@ a {
 
 /* settings */
 .theme-picker { border: 0; margin: 0; padding: 0; display: grid; gap: 2.4cqw; }
-.radio { display: flex; align-items: center; gap: 3cqw; font-size: 4.6cqw; cursor: pointer; }
+.radio { display: flex; align-items: center; gap: 3cqw; font-size: var(--text-item); cursor: pointer; }
 .radio input { accent-color: var(--ink); width: 4.4cqw; height: 4.4cqw; margin: 0; }
 
 .gate-error { display: grid; gap: 3cqw; justify-items: start; }
@@ -503,7 +511,7 @@ a {
   max-width: 82%;
   padding: 2.4cqw 3.6cqw;
   border-radius: 4.6cqw;
-  font-size: 3.8cqw;
+  font-size: var(--text-body);
   line-height: 1.4;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -527,7 +535,7 @@ a {
   color: var(--error);
 }
 
-.typing { color: var(--muted); font-size: 3.4cqw; margin: 0; }
+.typing { color: var(--muted); font-size: var(--text-small); margin: 0; }
 
 .composer {
   flex: none;
@@ -544,7 +552,7 @@ a {
   border-radius: 99px;
   background: none;
   padding: 2.2cqw 3.6cqw;
-  font-size: 3.8cqw;
+  font-size: var(--text-body);
 }
 .composer input::placeholder { color: var(--muted); }
 .mic,
@@ -559,7 +567,7 @@ a {
   place-items: center;
   cursor: pointer;
 }
-.send { background: var(--bubble-user); color: var(--bubble-user-ink); border: 0; font-size: 4.6cqw; }
+.send { background: var(--bubble-user); color: var(--bubble-user-ink); border: 0; font-size: var(--text-item); }
 .send:disabled { opacity: 0.35; cursor: default; }
 .mic svg { width: 3.6cqw; height: auto; }
 .mic-on { background: var(--error); color: #fff; border-color: var(--error); }
@@ -573,7 +581,7 @@ a {
   border-radius: 50%;
   border: 1px solid var(--line);
   background: none;
-  font-size: 4.6cqw;
+  font-size: var(--text-item);
   cursor: pointer;
 }
 .record-on { background: var(--error); color: #fff; border-color: var(--error); }
@@ -589,6 +597,7 @@ a {
   .phone {
     height: 100svh;
     width: 100vw;
+    min-width: 0;
     aspect-ratio: auto;
     padding: 0;
     border-radius: 0;
